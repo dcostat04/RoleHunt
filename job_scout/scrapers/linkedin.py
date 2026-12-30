@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import re
+import time
 from datetime import datetime
 
 import httpx
@@ -48,7 +49,7 @@ class LinkedInScraper(Scraper):
 
     async def scrape(self) -> list[Job]:
         s = self.settings.search
-        searches = [(q, loc) for q in self.settings.queries for loc in s.linkedin_locations]
+        searches = rotate([(q, loc) for q in self.settings.queries for loc in s.linkedin_locations], time.time())
         offsets = dict.fromkeys(searches, 0)
         jobs: list[Job] = []
         # First page of every search before anyone's second page, so a block
@@ -85,6 +86,13 @@ class LinkedInScraper(Scraper):
             return job
         description = parse_job_detail(resp.text)
         return job.model_copy(update={"description": description}) if description else job
+
+
+def rotate(searches: list, now: float) -> list:
+    """LinkedIn often cuts us off after about five requests. Leading with the other half
+    every 12 hours lets the morning and evening runs cover all searches between them."""
+    half = len(searches) // 2
+    return searches[half:] + searches[:half] if int(now // 43200) % 2 else searches
 
 
 def parse_search_results(html: str) -> list[Job]:

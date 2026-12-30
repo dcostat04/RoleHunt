@@ -1,9 +1,9 @@
 # Job Scout
 
-Job hunting as a PM is exhausting. Relevant roles are scattered across LinkedIn,
+Job hunting is exhausting. Relevant roles are scattered across LinkedIn,
 Hacker News, Twitter, Wellfound and HasJob, and 95% of listings are irrelevant.
 Job Scout automates the morning scroll: it scrapes everything, filters with an LLM,
-and sends a clean email digest twice a day.
+and publishes the matches as a web page twice a day, with alerts for new ones.
 
 - Scrapes **LinkedIn, Hacker News, Twitter/X, Wellfound and HasJob** concurrently
 - **3-stage filter:** keyword pre-filter → location matching → Gemini Flash LLM scoring
@@ -56,6 +56,8 @@ the email. If Gemini is unavailable, jobs are emailed unscored (`fail_open`) rat
    | `X_BEARER_TOKEN` | no | Enables the Twitter/X source |
 
    Optional repository *variables* `SMTP_HOST` / `SMTP_PORT` (defaults `smtp.gmail.com` / `587`).
+   Alerts for new jobs also arrive as comments on a "Job alerts" issue that mentions the repo owner.
+   Set the repository *variable* `ISSUE_ALERTS` to `off` to stop them.
    Leave all the email secrets unset to skip email and use only the web page. If just some
    of them are set, the run fails so the mistake is visible.
 4. **Turn on the web page:** Settings → Pages → Source → *GitHub Actions*. Each run publishes the
@@ -95,6 +97,14 @@ Other flags:
 - `--send-empty` sends the email even when nothing matched
 - `-v` turns on debug logging
 
+## Roles, regions and the page
+
+- `tracks` in `config.yaml` defines each kind of role: its searches, title rules and page section.
+  Resume advice for a role lives in `job_scout/resume.py`, keyed by the same id.
+- `locations.regions` defines the region filters. `experience_years` sets which jobs trigger alerts.
+- `data/jobs.json` keeps every current match, so a blocked source does not empty the page.
+- The resume checker runs entirely in the visitor's browser (PDF text via the bundled pdf.js).
+
 ## Tests
 
 ```bash
@@ -111,7 +121,10 @@ job_scout/
   scrapers/        one module per source, shared retry/backoff base
   filters/         keyword.py, location.py, llm.py (Gemini REST, structured JSON output)
   dedup.py         URL normalisation, fingerprints, SeenStore
-  digest.py        HTML + plain-text email rendering
+  digest.py        email and alert rendering
+  site.py, web/    the web page
+  skills.py        skills, years of experience and region read from a listing
+  board.py         current matches kept between runs
   emailer.py       SMTP (STARTTLS or SSL)
   pipeline.py      orchestration
 config.yaml        your profile, queries, keywords, locations, thresholds

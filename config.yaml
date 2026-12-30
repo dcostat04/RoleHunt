@@ -33,8 +33,9 @@ search:
   # Only LinkedIn postings newer than this (they also support f_WT=2 for remote).
   max_age_hours: 24
   linkedin_pages: 3          # 10 results per page
-  linkedin_delay_seconds: 4  # pause between requests; LinkedIn blocks bursts
+  linkedin_delay_seconds: 2  # pause between requests; LinkedIn blocks bursts
   max_job_age_days: 30       # hide anything posted earlier than this
+  # Unknown Wellfound role slugs return a generic list of about 49 jobs, not an error.
   # Wellfound location slugs: wellfound.com/role/l/<role>/<location>
   wellfound_locations:
     - india
@@ -62,7 +63,7 @@ tracks:
   - id: consultant
     label: Consultant
     queries: [management consultant, business consultant]
-    wellfound_roles: [management-consultant, business-consultant, strategy-consultant]
+    wellfound_roles: [business-consultant]
     keywords:
       include: [consultant, consulting, engagement manager]
       exclude: [sales, recruitment, recruiting, talent, hr, human resources, sap, salesforce, oracle, servicenow, workday,
@@ -73,7 +74,7 @@ tracks:
   - id: strategist
     label: Strategist
     queries: [strategy manager, founders office]
-    wellfound_roles: [chief-of-staff, strategy-manager, business-operations, operations-manager, zzz-not-a-role]
+    wellfound_roles: [chief-of-staff, operations-manager]
     keywords:
       include: [strategist, strategy, chief of staff, founder's office, founders office, founder’s office]
       exclude: [social media, content, seo, media, creative, marketing, paid, digital marketing, brand, sales, engineer,

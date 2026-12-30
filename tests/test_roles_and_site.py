@@ -98,3 +98,9 @@ def test_listing_text_cannot_break_the_page_or_alert(tmp_path):
     assert "</script><script>alert" not in (tmp_path / "index.html").read_text()
     md = digest.render_markdown([bad], CONFIG.tracks, 1)
     assert "@someone" not in md and "[x](y)" not in md and "<script>" not in md.replace("\\<", "")
+
+
+def test_linkedin_searches_alternate_between_morning_and_evening():
+    from job_scout.scrapers.linkedin import rotate
+    morning, evening = 2.5 * 3600, 12.5 * 3600  # the two scheduled times, UTC
+    assert {rotate([1, 2, 3, 4], morning)[0], rotate([1, 2, 3, 4], evening)[0]} == {1, 3}
