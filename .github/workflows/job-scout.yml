@@ -74,8 +74,8 @@ jobs:
           [ -f out/alert.md ] || { echo "No new jobs"; exit 0; }
           # Mentioning the owner is what makes GitHub notify them.
           { echo "@$OWNER"; echo; cat out/alert.md; echo; echo "[See all jobs]($SITE)"; } > out/comment.md
-          issue=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --author "app/github-actions" \
-            --json number,title -q '[.[] | select(.title == "Job alerts")][0].number // empty')
+          issue=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+            -q '[.[] | select(.title == "Job alerts")][0].number // empty')
           if [ -z "$issue" ]; then
             gh issue create -R "$GITHUB_REPOSITORY" --title "Job alerts" --body-file out/comment.md
           else
