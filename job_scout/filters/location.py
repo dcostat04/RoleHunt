@@ -17,7 +17,7 @@ def _compile(terms: list[str]) -> re.Pattern[str] | None:
 
 class LocationFilter:
     def __init__(self, config: Locations):
-        self.allow = _compile(config.allow)
+        self.allow = _compile(config.allow + [p for places in config.regions.values() for p in places])
         self.deny = _compile(config.deny)
         self.allow_unknown = config.allow_unknown
 

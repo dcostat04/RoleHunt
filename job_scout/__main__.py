@@ -38,6 +38,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--send-empty", action="store_true", help="email even when nothing matched")
     parser.add_argument("--sources", type=parse_sources, help="comma list, e.g. linkedin,hn,hasjob")
     parser.add_argument("--preview", type=Path, default=Path("out/digest.html"), help="write HTML digest here")
+    parser.add_argument("--site", type=Path, default=Path("out/site"), help="write the web page here")
+    parser.add_argument("--alert", type=Path, default=Path("out/alert.md"), help="write the Markdown alert here")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args(argv)
 
@@ -55,6 +57,8 @@ def main(argv: list[str] | None = None) -> int:
         send_empty=args.send_empty,
         sources=args.sources,
         preview_path=args.preview,
+        site_dir=args.site,
+        alert_path=args.alert,
     )
 
     try:

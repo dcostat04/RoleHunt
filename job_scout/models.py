@@ -40,6 +40,14 @@ class Job(BaseModel):
     score: float | None = None
     reason: str = ""
     also_seen_on: list[Source] = Field(default_factory=list)
+    track: str = ""
+    regions: list[str] = Field(default_factory=list)
+    skills: list[str] = Field(default_factory=list)
+    exp_min: int | None = None
+    exp_max: int | None = None
+    exp_from_title: bool = False          # a guess from seniority words, not stated
+    has_detail: bool = False              # the listing's full text was read
+    first_seen: datetime | None = None
 
     @field_validator("title", "company", "location", mode="before")
     @classmethod

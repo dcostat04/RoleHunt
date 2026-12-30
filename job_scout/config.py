@@ -16,11 +16,11 @@ class Sources(BaseModel):
 
 
 class Search(BaseModel):
-    queries: list[str] = ["product manager"]
     linkedin_locations: list[str] = ["India"]
     max_age_hours: int = 24
     linkedin_pages: int = 3
-    wellfound_role: str = "product-manager"
+    linkedin_delay_seconds: float = 2.0
+    max_job_age_days: int = 30
     wellfound_locations: list[str] = ["india", "remote"]
 
 
@@ -29,10 +29,22 @@ class Keywords(BaseModel):
     exclude: list[str] = []
 
 
+class Track(BaseModel):
+    """One kind of role: its own searches, title rules and section on the page."""
+
+    id: str
+    label: str
+    queries: list[str]
+    wellfound_roles: list[str] = []
+    keywords: Keywords
+
+
 class Locations(BaseModel):
     allow: list[str] = ["remote", "india"]
     deny: list[str] = []
     allow_unknown: bool = True
+    # Region name -> place names. Every place here also counts as allowed.
+    regions: dict[str, list[str]] = {}
 
 
 class LLM(BaseModel):
@@ -46,6 +58,7 @@ class LLM(BaseModel):
 class Dedup(BaseModel):
     history_file: Path = Path("data/seen_jobs.json")
     retention_days: int = 45
+    board_file: Path = Path("data/jobs.json")
 
 
 class Email(BaseModel):
@@ -96,15 +109,26 @@ class Secrets(BaseModel):
 
 class Settings(BaseModel):
     profile: str = ""
+    experience_years: float = 4
     sources: Sources = Sources()
     search: Search = Search()
-    keywords: Keywords = Keywords()
+    tracks: list[Track] = [
+        Track(id="product", label="Product Manager", queries=["product manager"],
+              wellfound_roles=["product-manager"], keywords=Keywords())
+    ]
+    exclude_everywhere: list[str] = []
     locations: Locations = Locations()
     llm: LLM = LLM()
     dedup: Dedup = Dedup()
     email: Email = Email()
     http: HTTP = HTTP()
     secrets: Secrets = Field(default_factory=Secrets, exclude=True)
+
+    @property
+    def queries(self) -> list[str]:
+        """Every track's searches, interleaved so each track gets an early turn."""
+        longest = max((len(t.queries) for t in self.tracks), default=0)
+        return [t.queries[i] for i in range(longest) for t in self.tracks if i < len(t.queries)]
 
     @classmethod
     def load(cls, path: str | Path = "config.yaml") -> "Settings":

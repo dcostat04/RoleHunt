@@ -29,7 +29,7 @@ class TwitterScraper(Scraper):
             raise SourceSkipped("X_BEARER_TOKEN not set")
 
         params = {
-            "query": build_query(self.settings.search.queries),
+            "query": build_query(self.settings.queries),
             "max_results": 100,
             "tweet.fields": "created_at,author_id,entities",
             "expansions": "author_id",

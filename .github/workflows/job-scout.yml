@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write   # commit data/seen_jobs.json back for historical dedup
+      issues: write     # post new-job alerts
       pages: read       # check whether GitHub Pages is switched on
     outputs:
       pages: ${{ steps.site.outputs.enabled }}
@@ -57,16 +58,36 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: digest-${{ github.run_id }}
-          path: out/digest.html
+          path: |
+            out/digest.html
+            out/site/index.html
           if-no-files-found: ignore
           retention-days: 7
+
+      - name: Post alert
+        if: success() && !inputs.dry_run && vars.ISSUE_ALERTS != 'off'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          [ -f out/alert.md ] || { echo "No new jobs"; exit 0; }
+          # Mentioning the owner is what makes GitHub notify them.
+          { echo "@$OWNER"; echo; cat out/alert.md; echo; echo "[See all jobs]($SITE)"; } > out/comment.md
+          issue=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --author "app/github-actions" \
+            --json number,title -q '[.[] | select(.title == "Job alerts")][0].number // empty')
+          if [ -z "$issue" ]; then
+            gh issue create -R "$GITHUB_REPOSITORY" --title "Job alerts" --body-file out/comment.md
+          else
+            gh issue comment "$issue" -R "$GITHUB_REPOSITORY" --body-file out/comment.md
+          fi
 
       - name: Commit seen-jobs history
         if: success() && !inputs.dry_run
         run: |
           git config user.name "job-scout[bot]"
           git config user.email "job-scout[bot]@users.noreply.github.com"
-          git add data/seen_jobs.json
+          git add data/seen_jobs.json data/jobs.json
           if git diff --cached --quiet; then
             echo "No history changes"
           else
@@ -83,7 +104,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p site && cp out/digest.html site/index.html
           if gh api "repos/$GITHUB_REPOSITORY/pages" --silent; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           else
@@ -94,7 +114,7 @@ jobs:
         if: steps.site.outputs.enabled == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: site
+          path: out/site
 
   deploy:
     needs: scout

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 from datetime import datetime, timezone
 from typing import Any
 
@@ -20,6 +21,8 @@ from bs4 import BeautifulSoup
 
 from job_scout.models import Job, Source
 from job_scout.scrapers.base import Scraper
+
+log = logging.getLogger(__name__)
 
 LISTING_URL = "https://wellfound.com/role/l/{role}/{location}"
 
@@ -29,12 +32,14 @@ class WellfoundScraper(Scraper):
 
     async def scrape(self) -> list[Job]:
         s = self.settings.search
-        urls = [LISTING_URL.format(role=s.wellfound_role, location=loc) for loc in s.wellfound_locations]
+        roles = [r for t in self.settings.tracks for r in t.wellfound_roles]
+        urls = [LISTING_URL.format(role=r, location=loc) for r in roles for loc in s.wellfound_locations]
         results = await asyncio.gather(*(self._fetch(u) for u in urls), return_exceptions=True)
 
         jobs: list[Job] = []
         errors: list[BaseException] = []
-        for result in results:
+        for url, result in zip(urls, results):
+            log.info("wellfound: %s -> %s", url, result if isinstance(result, BaseException) else len(result))
             if isinstance(result, BaseException):
                 errors.append(result)
             else:

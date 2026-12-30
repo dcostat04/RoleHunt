@@ -4,13 +4,19 @@
 # Who you are and what you want. This is sent to the LLM as scoring context,
 # so be specific: seniority, domains, deal-breakers.
 profile: |
-  Product Manager with ~4 years of experience in B2B SaaS and consumer fintech.
-  Looking for Product Manager / Senior Product Manager roles at product-led startups
-  and scale-ups. Strong on discovery, analytics (SQL, Amplitude) and working with
-  engineering on technical products (APIs, developer tools, AI features).
-  Based in Bengaluru, India. Open to remote roles that hire in India, or on-site/hybrid
-  in Bengaluru. Not interested in: project/program management, pure product marketing,
-  sales roles, internships, or roles requiring 10+ years of experience.
+  Around 4 years of experience in B2B SaaS and consumer fintech, based in Bengaluru, India.
+  Looking for any of these roles, at a level that suits that experience:
+  Product Manager, Business Analyst, Consultant (management, business, strategy or product),
+  and Strategist (strategy and operations, corporate strategy, founder's office).
+  Strong on discovery, analytics (SQL, Amplitude) and working with engineering on
+  technical products (APIs, developer tools, AI features).
+  Open to roles anywhere in India, or remote roles that hire in India.
+  Not interested in: project/program management, pure marketing, sales or recruitment roles,
+  internships, or roles requiring 10+ years of experience.
+
+# Alerts only include jobs that suit this many years. The page starts from the same
+# number, and each visitor can change it there.
+experience_years: 4
 
 sources:
   linkedin: true
@@ -20,48 +26,61 @@ sources:
   hasjob: true
 
 search:
-  # Queries sent to LinkedIn and X.
-  queries:
-    - product manager
-    - senior product manager
-    - associate product manager
-  # LinkedIn location strings, one search per query x location.
+  # LinkedIn location strings, one search per query x location. "India" covers every
+  # region below; adding cities multiplies requests and gets the scraper blocked sooner.
   linkedin_locations:
     - India
-    - Bengaluru, Karnataka, India
   # Only LinkedIn postings newer than this (they also support f_WT=2 for remote).
   max_age_hours: 24
-  linkedin_pages: 3          # 25 results per page
-  # Wellfound role/location slugs: wellfound.com/role/l/<role>/<location>
-  wellfound_role: product-manager
+  linkedin_pages: 3          # 10 results per page
+  linkedin_delay_seconds: 2  # pause between requests; LinkedIn blocks bursts
+  max_job_age_days: 30       # hide anything posted earlier than this
+  # Wellfound location slugs: wellfound.com/role/l/<role>/<location>
   wellfound_locations:
     - india
     - bangalore
     - remote
 
-# Stage 1: cheap keyword pre-filter on the job title.
-keywords:
-  include:
-    - product manager
-    - product management
-    - product lead
-    - head of product
-    - product owner
-    - apm
-    - "pm"
-  exclude:
-    - intern
-    - internship
-    - project manager
-    - program manager
-    - product marketing
-    - marketing manager
-    - sales manager
-    - engineer
-    - designer
-    - recruiter
-    - vp
-    - director
+# Stage 1: the kinds of role to look for. Each is a section on the page. A job goes to
+# the first one whose title rules match.
+tracks:
+  - id: product
+    label: Product Manager
+    queries: [product manager, associate product manager]
+    wellfound_roles: [product-manager]
+    keywords:
+      include: [product manager, product management, product lead, head of product, product owner, apm, pm]
+      exclude: [project manager, program manager, product marketing, marketing manager, sales manager, engineer, designer]
+  - id: analyst
+    label: Business Analyst
+    queries: [business analyst, product analyst]
+    wellfound_roles: [business-analyst]
+    keywords:
+      include: [business analyst, business systems analyst, business analytics, product analyst,
+                functional analyst, process analyst, business intelligence analyst, operations analyst]
+      exclude: [engineer, developer, sales, marketing]
+  - id: consultant
+    label: Consultant
+    queries: [management consultant, business consultant]
+    wellfound_roles: [consultant]
+    keywords:
+      include: [consultant, consulting, engagement manager]
+      exclude: [sales, recruitment, recruiting, talent, hr, human resources, sap, salesforce, oracle, servicenow, workday,
+                dynamics, travel, education, admission, admissions, academic, beauty, skin, loan, insurance, tax, legal,
+                property, real estate, medical, clinical, career, visa, immigration, technical, engineer, engineering,
+                developer, software, java, cloud, devops, cyber, cybersecurity, security, network, audit, civil,
+                safety, environmental, seo, marketing, media, freelance]
+  - id: strategist
+    label: Strategist
+    queries: [strategy manager, founders office]
+    wellfound_roles: [strategy]
+    keywords:
+      include: [strategist, strategy, chief of staff, founder's office, founders office, founder’s office]
+      exclude: [social media, content, seo, media, creative, marketing, paid, digital marketing, brand, sales, engineer,
+                designer, trading, ppc, performance]
+
+# Never shown, whichever role they match.
+exclude_everywhere: [intern, internship, trainee, recruiter, vp, vice president, director, unpaid]
 
 # Stage 2: location matching. A job passes if its location (or, when the
 # source has no structured location, its title/description) mentions any of these.
@@ -85,6 +104,19 @@ locations:
     - uk only
   # Keep jobs with no location information at all and let the LLM decide.
   allow_unknown: true
+  # Region filters on the page. A place listed here is also an allowed location.
+  # Keep the country-wide entry last: it is used only when no city matches.
+  regions:
+    Bengaluru: [bengaluru, bangalore]
+    Mumbai: [mumbai, navi mumbai, thane]
+    Delhi NCR: [delhi, new delhi, gurugram, gurgaon, noida, greater noida, ghaziabad, faridabad]
+    Hyderabad: [hyderabad, secunderabad]
+    Pune: [pune, pimpri]
+    Chennai: [chennai]
+    Kolkata: [kolkata]
+    Ahmedabad: [ahmedabad, gandhinagar]
+    Elsewhere in India: [india, goa, jaipur, kochi, cochin, indore, chandigarh, mohali, coimbatore, thiruvananthapuram,
+                         trivandrum, lucknow, nagpur, surat, vadodara, visakhapatnam, bhubaneswar, mysuru, mangaluru]
 
 # Stage 3: Gemini Flash scoring.
 llm:
@@ -98,6 +130,7 @@ llm:
 dedup:
   history_file: data/seen_jobs.json
   retention_days: 45
+  board_file: data/jobs.json   # every current match shown on the page
 
 email:
   subject_prefix: "Job Scout"

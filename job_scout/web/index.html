@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Scout</title>
+<style>
+:root { --paper:#f4f1ec; --card:#fff; --ink:#2b2118; --soft:#665a4e; --line:#ddd4c9; --accent:#1d5c45; --tint:#e3eee8; --warn:#8a4b0c; --warnbg:#fdf0dc; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+.wrap { max-width:920px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:26px; line-height:1.2; margin:0; } h2 { font-size:21px; margin:0; } h3 { font-size:16px; margin:0; }
+p { margin:0; } .soft { color:var(--soft); font-size:14px; }
+button,input,select,textarea { font:inherit; color:inherit; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.top { display:flex; flex-wrap:wrap; gap:12px 24px; justify-content:space-between; align-items:end; margin-bottom:20px; }
+.views { display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:20px; }
+.views button { background:none; border:0; border-bottom:3px solid transparent; padding:10px 14px; font-weight:600; color:var(--soft); cursor:pointer; }
+.views [aria-selected=true] { color:var(--ink); border-color:var(--accent); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { border:1px solid var(--line); background:var(--card); border-radius:99px; padding:7px 13px; font-size:14px; cursor:pointer; }
+.chip[aria-pressed=true] { background:var(--ink); color:#fff; border-color:var(--ink); }
+.filters { display:grid; gap:16px; margin-bottom:28px; }
+.row { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; font-size:14px; }
+.row label { display:flex; gap:8px; align-items:center; }
+input[type=number] { width:68px; } input[type=number],input[type=search],textarea { border:1px solid #9b8e80; border-radius:6px; background:var(--card); padding:8px 10px; }
+input[type=search] { width:230px; max-width:100%; }
+.track { margin-top:36px; scroll-margin-top:12px; }
+.thead { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:14px; }
+.link { background:none; border:0; padding:6px 0; color:var(--accent); font-weight:600; font-size:14px; text-decoration:underline; cursor:pointer; }
+.job { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:10px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 16px; }
+.job h3 { overflow-wrap:anywhere; } .job details { grid-column:1/-1; margin-top:6px; font-size:14px; }
+summary { cursor:pointer; color:var(--accent); font-weight:600; padding:4px 0; }
+.go { align-self:center; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; font-size:14px; padding:10px 16px; border-radius:6px; white-space:nowrap; }
+.go:hover { background:#143f30; }
+.tag { display:inline-block; font-size:12px; font-weight:700; padding:1px 7px; border-radius:4px; background:var(--tint); color:var(--accent); vertical-align:2px; margin-left:6px; }
+.words { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px; padding:0 !important; list-style:none; font-size:13px; }
+.words li { margin:0 !important; border:1px solid var(--line); border-radius:4px; padding:2px 8px; background:var(--card); }
+.words .has { background:var(--tint); border-color:var(--tint); color:var(--accent); } .words .miss { background:var(--warnbg); border-color:var(--warnbg); color:var(--warn); }
+.note { background:var(--warnbg); color:var(--warn); padding:10px 14px; border-radius:6px; font-size:14px; margin-bottom:16px; }
+.more,.btn { border:1px solid var(--ink); background:none; border-radius:6px; padding:9px 16px; font-weight:600; font-size:14px; cursor:pointer; }
+.block { margin:28px 0; display:grid; gap:10px; } .block ul { margin:0; padding-left:20px; } .block li { margin-bottom:6px; }
+textarea { width:100%; min-height:180px; font-size:14px; }
+.checks { list-style:none; padding:0 !important; } .checks li { display:grid; grid-template-columns:52px 1fr; gap:10px; }
+.checks b { font-size:13px; } .ok b { color:var(--accent); } .fix b { color:var(--warn); }
+.swap { border-left:3px solid var(--accent); padding-left:14px; margin-bottom:12px; } .swap s { color:var(--soft); }
+[hidden] { display:none !important; }
+@media (max-width:560px) { .job { grid-template-columns:1fr; } .go { justify-self:start; margin-top:8px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1>Job Scout</h1><p class="soft" id="updated"></p></div></header>
+  <div class="views" role="tablist">
+    <button role="tab" id="tab-jobs" aria-controls="jobs">Jobs</button>
+    <button role="tab" id="tab-resume" aria-controls="resume">Fix my resume</button>
+  </div>
+
+  <section id="jobs" role="tabpanel" aria-labelledby="tab-jobs">
+    <p class="note" id="problems" hidden></p>
+    <div class="filters">
+      <div class="chips" id="regions" role="group" aria-label="Region"></div>
+      <div class="row">
+        <label>My experience <input type="number" id="years" min="0" max="40" step="1"> years</label>
+        <label><input type="checkbox" id="fit"> Only jobs at my level</label>
+        <label><input type="checkbox" id="fresh"> Only new</label>
+        <input type="search" id="q" placeholder="Search title, company or skill" aria-label="Search title, company or skill">
+      </div>
+      <nav class="chips" id="jump" aria-label="Go to a role"></nav>
+    </div>
+    <div id="tracks"></div>
+  </section>
+
+  <section id="resume" role="tabpanel" aria-labelledby="tab-resume" hidden>
+    <div class="block">
+      <h2>Your resume</h2>
+      <p class="soft">Read in this browser and saved only here. It is never uploaded.</p>
+      <div class="row"><input type="file" id="file" accept=".pdf,.docx,.txt" aria-label="Choose a resume file"><button class="btn" id="clear">Remove resume</button></div>
+      <p class="note" id="fileerr" role="alert" hidden></p>
+      <label class="soft" for="text">This is roughly the text applicant tracking software gets. If it looks jumbled or incomplete here, simplify the layout.</label>
+      <textarea id="text" placeholder="Choose a PDF, DOCX or TXT file, or paste the text"></textarea>
+    </div>
+    <div class="block" id="format"></div>
+    <div class="chips" id="roles" role="group" aria-label="Role"></div>
+    <div id="guide"></div>
+    <div class="block">
+      <h2>Rules for every application</h2>
+      <ul>
+        <li>One column, no tables, text boxes, icons or images. Keep contact details out of the header and footer.</li>
+        <li>Use plain headings: Summary, Experience, Education, Skills.</li>
+        <li>Send a text PDF or DOCX, never a scan. Follow the form if it asks for one of them.</li>
+        <li>Repeat the job's own wording where it is true of you. Only add skills you can discuss in an interview.</li>
+        <li>Answer the form's questions carefully. Location, notice period and years of experience often screen people out before anyone reads the resume.</li>
+        <li>Don't hide keywords in white text. Recruiters see the extracted text.</li>
+      </ul>
+      <p class="soft">Each employer sets up its software differently, so no checker can promise a pass. This one shows what a listing asks for and what your resume does not mention.</p>
+    </div>
+  </section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const store = { get(k){ try { return localStorage.getItem('jobscout.'+k); } catch { return null; } },
+                set(k,v){ try { v==null ? localStorage.removeItem('jobscout.'+k) : localStorage.setItem('jobscout.'+k, v); } catch {} } };
+// el('p', {class:'soft'}, 'text', childNode) - text is always set as text, never HTML.
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})) {
+    if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (v !== false && v != null) n.setAttribute(k, v);
+  }
+  n.append(...kids.flat().filter(k => k != null && k !== false)); return n;
+}
+const patterns = Object.entries(D.skills).map(([name,p]) => [name, new RegExp(D.edge[0]+p+D.edge[1], 'i')]);
+const PAGE = 12, open = new Set();
+let region = store.get('region') || 'All', role = D.tracks[0].id, mine = new Set(), resumeText = store.get('resume') || '';
+
+// "New" = first listed since the previous visit (or in the last day, on a first visit).
+const lastVisit = Number(store.get('visit')) || Date.now() - 864e5;
+store.set('visit', Date.now());
+const isNew = j => j.seen && Date.parse(j.seen) > lastVisit;
+
+function fits(j, y) { return !(j.expMin != null && j.expMin > y+1) && !(j.expMax != null && j.expMax < y-2); }
+function yearsLabel(j) {
+  if (j.expMin == null) return 'Experience not stated';
+  const y = j.expMax != null ? `${j.expMin}–${j.expMax} years` : `${j.expMin}+ years`;
+  return j.expGuess ? `Likely ${y}, judging by title` : y;
+}
+function ago(iso) {
+  const d = Math.floor((Date.now()-Date.parse(iso))/864e5);
+  return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`;
+}
+function words(list, cls) { return el('ul', {class:'words'}, list.map(s => el('li', {class: cls && cls(s)}, s))); }
+
+function filtered(skipRegion) {
+  const y = Number($('years').value) || 0, q = $('q').value.trim().toLowerCase();
+  return D.jobs.filter(j => (skipRegion || region === 'All' || j.regions.includes(region))
+    && (!$('fit').checked || fits(j, y)) && (!$('fresh').checked || isNew(j))
+    && (!q || [j.title, j.company, j.location, ...j.skills].join(' ').toLowerCase().includes(q)));
+}
+
+function resumeFix(j) {
+  const body = [];
+  if (!j.skills.length) body.push(el('p', {}, j.detail ? 'This listing names none of the common keywords.' : "The full listing couldn't be read, so its keywords are unknown.", ' Use the general list for this role.'));
+  else if (!mine.size) body.push(el('p', {}, 'Keywords in this listing:'), words(j.skills), el('p', {}, 'Add your resume to see which ones it is missing.'));
+  else {
+    const miss = j.skills.filter(s => !mine.has(s));
+    body.push(el('p', {}, `Your resume mentions ${j.skills.length-miss.length} of ${j.skills.length} keywords.`), words(j.skills, s => mine.has(s) ? 'has' : 'miss'));
+    body.push(el('p', {}, miss.length ? `Missing: ${miss.join(', ')}. Work in the ones you have really done, inside a job bullet as well as in Skills.` : 'Nothing missing. Put the most relevant ones in your top bullets.'));
+  }
+  if (mine.size && !resumeText.toLowerCase().includes(trackOf(j.track).label.toLowerCase()))
+    body.push(el('p', {}, `Your resume never says "${trackOf(j.track).label}". Put the target role in your summary line.`));
+  body.push(el('button', {class:'link', onclick: () => showResume(j.track)}, mine.size ? 'Resume advice for this role' : 'Add my resume'));
+  return el('details', {}, el('summary', {}, 'Resume keywords'), body);
+}
+const trackOf = id => D.tracks.find(t => t.id === id);
+
+function card(j) {
+  const safe = /^https?:\/\//i.test(j.url);
+  return el('article', {class:'job'},
+    el('div', {}, el('h3', {}, j.title, isNew(j) && el('span', {class:'tag'}, 'New'), j.score != null && el('span', {class:'tag'}, `${Math.round(j.score)}/10 fit`)),
+      el('p', {class:'soft'}, [j.company, j.location || 'Location not stated'].filter(Boolean).join(' · ')),
+      el('p', {class:'soft'}, [yearsLabel(j), j.posted && 'Posted '+ago(j.posted)].filter(Boolean).join(' · ')),
+      j.reason && el('p', {class:'soft'}, j.reason)),
+    safe && el('a', {class:'go', href:j.url, target:'_blank', rel:'noopener noreferrer'}, `Open on ${j.source}`),
+    resumeFix(j));
+}
+
+function drawJobs() {
+  const jobs = filtered(), pool = filtered(true);
+  const count = r => pool.filter(j => r === 'All' || j.regions.includes(r)).length;
+  $('regions').replaceChildren(...['All', ...D.regions].filter(r => r === 'All' || r === region || D.jobs.some(j => j.regions.includes(r))).map(r =>
+    el('button', {class:'chip', 'aria-pressed': String(r === region), onclick: () => { region = r; store.set('region', r); drawJobs(); }}, `${r === 'All' ? 'All regions' : r} (${count(r)})`)));
+  const per = id => jobs.filter(j => j.track === id);
+  $('jump').replaceChildren(...D.tracks.map(t => el('button', {class:'link', onclick: () => $('t-'+t.id).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})}, `${t.label} (${per(t.id).length})`)));
+  $('tracks').replaceChildren(...D.tracks.map(t => {
+    const list = per(t.id), all = open.has(t.id), shown = all ? list : list.slice(0, PAGE);
+    return el('section', {class:'track', id:'t-'+t.id},
+      el('div', {class:'thead'}, el('h2', {}, `${t.label} (${list.length})`), el('button', {class:'link', onclick: () => showResume(t.id)}, 'Fix my resume for this role')),
+      shown.map(card),
+      !list.length && el('p', {class:'soft'}, D.jobs.some(j => j.track === t.id) ? 'No jobs match these filters. Try another region or turn off a filter.' : 'None found yet. New ones appear here after the next update.'),
+      list.length > shown.length && el('button', {class:'more', onclick: () => { open.add(t.id); drawJobs(); }}, `Show all ${list.length}`));
+  }));
+}
+
+function drawResume() {
+  const t = resumeText, count = (t.match(/\S+/g)||[]).length;
+  mine = new Set(patterns.filter(([,p]) => p.test(t)).map(([n]) => n));
+  const lines = t.split('\n'), head = w => lines.some(l => l.trim().length < 40 && new RegExp(w,'i').test(l));
+  const checks = [
+    [count >= 200, `${count} words were readable.`, `Only ${count} words were readable. If your resume is longer, it is probably a scan or image. Export it again as a text PDF or DOCX.`],
+    [count <= 1100, 'Length is reasonable.', `${count} words is long. Aim for two pages at most.`],
+    [/[\w.+-]+@[\w-]+\.\w+/.test(t), 'Email found.', 'No email found. Put it in the body of the page, not in the header.'],
+    [/(?:\+?\d[\s().-]?){10,}/.test(t), 'Phone number found.', 'No phone number found.'],
+    [head('experience|employment|work history') && head('education') && head('skills'), 'Experience, Education and Skills headings found.', 'Use separate, plain headings for Experience, Education and Skills.'],
+    [(t.match(/\b(?:19|20)\d\d\b/g)||[]).length >= 2, 'Dates found.', 'Give each job start and end dates, such as "Mar 2022 – Present".'],
+    [(t.match(/\d+(?:\.\d+)?\s*(?:%|x\b|k\b|m\b|cr|crore|lakh|hours|days|weeks|users|customers|clients)|[₹$€£]\s*\d/gi)||[]).length >= 4, 'Results are backed by numbers.', 'Few measurable results. Add a number to at least half of your bullets.'],
+  ];
+  $('format').replaceChildren(...(count ? [el('h2', {}, 'Can software read it?'), el('ul', {class:'checks'}, checks.map(([ok,y,n]) => el('li', {class: ok?'ok':'fix'}, el('b', {}, ok?'OK':'Fix'), ok?y:n)))] : []));
+
+  $('roles').replaceChildren(...D.tracks.map(x => el('button', {class:'chip', 'aria-pressed': String(x.id===role), onclick: () => { role = x.id; drawResume(); }}, x.label)));
+  const tr = trackOf(role), g = tr.guide; if (!g) { $('guide').replaceChildren(); return; }
+  const read = D.jobs.filter(j => j.track === role && j.skills.length), tally = {};
+  read.forEach(j => j.skills.forEach(s => tally[s] = (tally[s]||0)+1));
+  const demand = Object.entries(tally).sort((a,b) => b[1]-a[1]).slice(0, 12).map(([s]) => s);
+  const cls = s => count ? (mine.has(s) ? 'has' : 'miss') : null;
+  const list = [...new Set([...demand, ...g.core])], miss = list.filter(s => !mine.has(s));
+  $('guide').replaceChildren(el('div', {class:'block'}, el('h2', {}, `${tr.label} resume`),
+    read.length >= 5 && [el('h3', {}, `Asked for most in the ${read.length} current listings`), words(demand, cls)],
+    el('h3', {}, 'Usually expected for this role'), words(g.core, cls),
+    count > 0 && miss.length > 0 && el('p', {}, `Not in your resume: ${miss.join(', ')}. Add the ones you have really done.`),
+    el('h3', {}, 'Summary line to adapt'), el('p', {class:'swap'}, g.headline),
+    el('h3', {}, 'Rewrite bullets like this'), g.bullets.map(([a,b]) => el('div', {class:'swap'}, el('p', {}, el('s', {}, a)), el('p', {}, b))),
+    el('h3', {}, 'For this role'), el('ul', {}, g.tips.map(x => el('li', {}, x)))));
+}
+
+function view(name) {
+  for (const v of ['jobs','resume']) { $(v).hidden = v !== name; $('tab-'+v).setAttribute('aria-selected', String(v === name)); }
+}
+function showResume(id) { role = id; drawResume(); view('resume'); scrollTo(0,0); }
+$('tab-jobs').onclick = () => view('jobs'); $('tab-resume').onclick = () => view('resume');
+
+function setResume(t) { resumeText = t; store.set('resume', t || null); drawResume(); drawJobs(); }
+$('text').value = resumeText;
+$('text').oninput = e => setResume(e.target.value);
+$('clear').onclick = () => { $('text').value = $('file').value = ''; $('fileerr').hidden = true; setResume(''); };
+
+async function readPdf(buf) {
+  const lib = await import('./vendor/pdf.min.mjs');
+  lib.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.min.mjs';
+  const doc = await lib.getDocument({data: buf, isEvalSupported: false}).promise;
+  const pages = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    const c = await (await doc.getPage(i)).getTextContent();
+    pages.push(c.items.map(x => x.str + (x.hasEOL ? '\n' : '')).join(''));
+  }
+  return pages.join('\n');
+}
+// A .docx is a zip: find word/document.xml in the zip directory and unpack just that.
+async function readDocx(buf) {
+  const v = new DataView(buf), dec = new TextDecoder();
+  let e = buf.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('not a docx');
+  let p = v.getUint32(e+16, true);
+  for (let n = v.getUint16(e+10, true); n > 0; n--) {
+    const len = v.getUint16(p+28, true), name = dec.decode(new Uint8Array(buf, p+46, len));
+    if (name === 'word/document.xml') {
+      const at = v.getUint32(p+42, true), start = at + 30 + v.getUint16(at+26, true) + v.getUint16(at+28, true);
+      const blob = new Blob([new Uint8Array(buf, start, v.getUint32(p+20, true))]);
+      const xml = v.getUint16(p+10, true) === 0 ? await blob.text() : await new Response(blob.stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+      const doc = new DOMParser().parseFromString(xml, 'application/xml');
+      return [...doc.getElementsByTagName('w:p')].map(par => [...par.getElementsByTagName('*')].map(x => x.nodeName === 'w:t' ? x.textContent : x.nodeName === 'w:tab' ? ' ' : x.nodeName === 'w:br' ? '\n' : '').join('')).join('\n');
+    }
+    p += 46 + len + v.getUint16(p+30, true) + v.getUint16(p+32, true);
+  }
+  throw new Error('no document text');
+}
+$('file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  $('fileerr').hidden = true;
+  try {
+    const kind = f.name.split('.').pop().toLowerCase(), buf = await f.arrayBuffer();
+    const t = kind === 'pdf' ? await readPdf(buf) : kind === 'docx' ? await readDocx(buf) : kind === 'txt' ? new TextDecoder().decode(buf) : null;
+    if (t === null) throw new Error('type');
+    $('text').value = t; setResume(t);
+  } catch (err) {
+    console.error(err);
+    $('fileerr').textContent = "That file couldn't be read. Try a PDF, DOCX or TXT without a password, or paste the text below."; $('fileerr').hidden = false;
+  }
+};
+
+$('updated').textContent = `${D.jobs.length} open roles · Updated ${new Date(D.updated).toLocaleString([], {day:'numeric', month:'short', hour:'numeric', minute:'2-digit'})}`;
+if (D.problems.length) { $('problems').hidden = false; $('problems').textContent = `${D.problems.join(' and ')} could not be fully checked in this update. Jobs found there earlier are still listed.`; }
+$('years').value = store.get('years') ?? D.experience;
+$('fit').checked = store.get('fit') !== '0';
+$('years').oninput = () => { store.set('years', $('years').value); drawJobs(); };
+$('fit').onchange = () => { store.set('fit', $('fit').checked ? '1' : '0'); drawJobs(); };
+$('fresh').onchange = $('q').oninput = drawJobs;
+if (region !== 'All' && !D.regions.includes(region)) region = 'All';
+drawResume(); drawJobs(); view(location.hash === '#resume' ? 'resume' : 'jobs');
+</script>
+</body>
+</html>

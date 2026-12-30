@@ -119,7 +119,12 @@ def wellfound_html() -> str:
 def settings(tmp_path) -> Settings:
     s = Settings.load(Path(__file__).parent.parent / "config.yaml")
     s.dedup.history_file = tmp_path / "seen.json"
-    s.search.queries = ["product manager"]
+    s.dedup.board_file = tmp_path / "jobs.json"
+    for track in s.tracks:
+        track.queries = track.queries[:1] if track.id == "product" else []
+        track.wellfound_roles = track.wellfound_roles if track.id == "product" else []
+    s.search.linkedin_delay_seconds = 0
+    s.search.max_job_age_days = 100_000  # fixtures have fixed dates
     s.search.linkedin_locations = ["India"]
     s.search.linkedin_pages = 1
     s.search.wellfound_locations = ["india"]

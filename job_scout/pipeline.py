@@ -5,19 +5,24 @@ from __future__ import annotations
 import asyncio
 import logging
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
 
-from job_scout import digest
+from job_scout import digest, site
+from job_scout.board import Board, is_fresh
 from job_scout.config import Settings
 from job_scout.dedup import SeenStore, dedup_by_url, dedup_cross_source, normalize_url
 from job_scout.emailer import send_email
-from job_scout.filters import KeywordFilter, LLMScorer, LocationFilter
+from job_scout.filters import LLMScorer, LocationFilter, TrackClassifier
 from job_scout.models import Job, RunStats, Source
 from job_scout.scrapers import SCRAPERS, Scraper
+from job_scout.skills import annotate, fits_experience
 
 log = logging.getLogger(__name__)
+
+DETAIL_RETRIES = 40  # per run
 
 
 @dataclass
@@ -27,15 +32,18 @@ class RunOptions:
     send_empty: bool = False              # send an email even when nothing matched
     sources: set[Source] | None = None    # restrict to these sources
     preview_path: Path | None = Path("out/digest.html")
+    site_dir: Path | None = None
+    alert_path: Path | None = None        # Markdown alert, written only when there is news
 
 
 @dataclass
 class RunResult:
-    jobs: list[Job]
+    jobs: list[Job]                       # new matches this run
     stats: RunStats
     emailed: bool = False
     all_sources_failed: bool = False
     seen_saved: bool = False
+    alerts: list[Job] = field(default_factory=list)  # new matches at the right experience level
     notes: list[str] = field(default_factory=list)
 
 
@@ -60,7 +68,7 @@ async def run(settings: Settings, options: RunOptions | None = None) -> RunResul
                 stats.skipped[r.source.value] = r.skipped
             raw.extend(r.jobs)
         attempted = [r for r in results if not r.skipped]
-        all_failed = bool(attempted) and all(r.error for r in attempted)
+        all_failed = bool(attempted) and all(r.error and not r.jobs for r in attempted)
 
         # --- Dedup layer 1 + 3 + 2 ------------------------------------------------
         jobs = dedup_by_url(raw)
@@ -71,11 +79,13 @@ async def run(settings: Settings, options: RunOptions | None = None) -> RunResul
         stats.after_history = len(jobs)
         new_this_run = list(jobs)
 
+        jobs = [j for j in jobs if j.url.startswith(("https://", "http://"))
+                and is_fresh(j, settings.search.max_job_age_days)]
         jobs = dedup_cross_source(jobs)
         stats.after_cross_source = len(jobs)
 
         # --- Filter stage 1 + 2 --------------------------------------------------
-        jobs = KeywordFilter(settings.keywords).apply(jobs)
+        jobs = TrackClassifier(settings.tracks, settings.exclude_everywhere).apply(jobs)
         stats.after_keyword = len(jobs)
 
         location_filter = LocationFilter(settings.locations)
@@ -83,21 +93,34 @@ async def run(settings: Settings, options: RunOptions | None = None) -> RunResul
 
         # Fetch full descriptions only for survivors, then re-check location
         # since a description can reveal e.g. "US only".
+        regions = settings.locations.regions
         jobs = await _enrich(jobs, scrapers)
-        jobs = location_filter.apply(jobs)
+        jobs = [annotate(j, regions) for j in location_filter.apply(jobs)]
         stats.after_location = len(jobs)
+
+        # Listings whose text could not be read last time get another try.
+        board = Board(settings.dedup.board_file, settings.search.max_job_age_days)
+        board.prune()
+        no_detail = [j for j in board.jobs.values() if not j.has_detail and j.source is Source.LINKEDIN]
+        for job in await _enrich(no_detail[:DETAIL_RETRIES], scrapers):
+            if job.description:
+                board.put(annotate(job, regions))
 
         # --- Filter stage 3: LLM ---------------------------------------------------
         unresolved: set[str] = set()
         api_key = settings.secrets.gemini_api_key
-        if options.use_llm and api_key and jobs:
+        # Board jobs listed before a key existed, or during an outage, are scored too.
+        unscored = [j for j in board.jobs.values() if j.score is None]
+        if options.use_llm and api_key and (jobs or unscored):
             scorer = LLMScorer(client, settings.llm, api_key, settings.profile)
             scored = await scorer.score(jobs)
             stats.llm_scored = any(j.score is not None for j in scored)
-            returned = {normalize_url(j.url) for j in scored}
-            unresolved = {normalize_url(j.url) for j in jobs} - returned
-            unresolved |= {normalize_url(j.url) for j in scored if j.score is None}
+            unresolved = {normalize_url(j.url) for j in jobs} - {normalize_url(j.url) for j in scored}
             jobs = scorer.keep(scored)
+            for job in await scorer.score([_with_summary(j) for j in unscored]):
+                if job.score is not None:
+                    stats.llm_scored = True
+                    board.put(job) if scorer.keep([job]) else board.remove(job)
         else:
             if options.use_llm and not api_key:
                 log.warning("GEMINI_API_KEY not set: skipping LLM scoring")
@@ -106,17 +129,24 @@ async def run(settings: Settings, options: RunOptions | None = None) -> RunResul
                 jobs = []
         stats.after_llm = len(jobs)
 
-    ranked = digest.sort_jobs(jobs)
-    jobs = ranked[: settings.email.max_jobs]
-    # Matches beyond the email cap are not marked seen; they carry over.
-    unresolved |= {normalize_url(j.url) for j in ranked[settings.email.max_jobs :]}
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    jobs = digest.sort_jobs([j.model_copy(update={"first_seen": now}) for j in jobs])
+    for job in jobs:
+        board.put(job)
     result = RunResult(jobs=jobs, stats=stats, all_sources_failed=all_failed)
     log.info("Stats: %s", stats.model_dump_json())
 
-    # --- Email -------------------------------------------------------------------
-    subject = digest.subject(settings.email.subject_prefix, jobs)
-    html = digest.render_html(jobs, stats)
-    text = digest.render_text(jobs, stats)
+    # --- Page, then alerts for new jobs at the right level -------------------------
+    if options.site_dir:
+        site.build(options.site_dir, list(board.jobs.values()), stats, settings)
+        log.info("Wrote page with %d jobs to %s", len(board.jobs), options.site_dir)
+
+    alerts = [j for j in jobs if fits_experience(j, settings.experience_years)]
+    result.alerts = alerts
+    shown = alerts[: settings.email.max_jobs]
+    subject = digest.subject(settings.email.subject_prefix, alerts)
+    html = digest.render_html(shown, stats, settings.tracks, total=len(alerts))
+    text = digest.render_text(shown, stats)
 
     if options.preview_path:
         options.preview_path.parent.mkdir(parents=True, exist_ok=True)
@@ -124,37 +154,40 @@ async def run(settings: Settings, options: RunOptions | None = None) -> RunResul
         log.info("Wrote preview to %s", options.preview_path)
 
     if options.dry_run:
-        result.notes.append("dry run: no email sent, history not saved")
+        result.notes.append("dry run: no alerts sent, history not saved")
         return result
+
+    if options.alert_path and alerts:
+        options.alert_path.parent.mkdir(parents=True, exist_ok=True)
+        options.alert_path.write_text(digest.render_markdown(shown, settings.tracks, total=len(alerts)))
 
     if settings.secrets.email_unconfigured:
-        # The published page is the only output, so keep history untouched: the page
-        # then lists every current match, and the first email won't miss any.
-        log.warning("Email not set up: skipping email, history not saved")
-        result.notes.append("email not set up: digest written to the preview page only")
-        return result
-
-    if jobs or options.send_empty:
+        result.notes.append("email not set up: skipped")
+    elif alerts or options.send_empty:
         await send_email(settings.secrets, subject, text, html)  # raises on failure
         result.emailed = True
-        log.info("Emailed %d jobs to %s recipient(s)", len(jobs), len(settings.secrets.email_to))
+        log.info("Emailed %d jobs to %s recipient(s)", len(shown), len(settings.secrets.email_to))
     else:
         result.notes.append("nothing new matched; no email sent")
 
-    # --- Remember everything processed this run (only after email succeeded) -----
-    # Jobs whose LLM scoring never resolved (and weren't emailed anyway) are left
-    # unmarked so they get another chance next run.
-    emailed = {normalize_url(j.url) for j in jobs}
-    to_mark = [
-        j for j in new_this_run
-        if normalize_url(j.url) not in unresolved or normalize_url(j.url) in emailed
-    ]
+    # --- Remember everything processed this run (only after alerts succeeded) -----
+    # Jobs the LLM never returned are left unmarked so they get another chance.
+    to_mark = [j for j in new_this_run if normalize_url(j.url) not in unresolved]
     store.mark(to_mark)
     pruned = store.prune()
     store.save()
+    board.save()
     result.seen_saved = True
     log.info("History: marked %d, pruned %d, total %d", len(to_mark), pruned, len(store.entries))
     return result
+
+
+def _with_summary(job: Job) -> Job:
+    """The board does not keep listing text; give the LLM what was read out of it."""
+    if job.description:
+        return job
+    years = f"Experience: {job.exp_min}+ years. " if job.exp_min is not None else ""
+    return job.model_copy(update={"description": f"{years}Skills: {', '.join(job.skills) or 'not known'}"})
 
 
 def _build_scrapers(

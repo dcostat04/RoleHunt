@@ -35,6 +35,7 @@ class Scraper(ABC):
         self.client = client
         self.settings = settings
         self.semaphore = semaphore
+        self.warning: str | None = None  # set when only part of the source could be read
 
     @abstractmethod
     async def scrape(self) -> list[Job]:
@@ -49,7 +50,7 @@ class Scraper(ABC):
         try:
             jobs = await self.scrape()
             log.info("%s: scraped %d jobs", self.source, len(jobs))
-            return ScrapeResult(source=self.source, jobs=jobs)
+            return ScrapeResult(source=self.source, jobs=jobs, error=self.warning)
         except SourceSkipped as exc:
             log.info("%s: skipped (%s)", self.source, exc)
             return ScrapeResult(source=self.source, skipped=str(exc))

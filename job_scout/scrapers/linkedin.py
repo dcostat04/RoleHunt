@@ -11,6 +11,7 @@ import asyncio
 import re
 from datetime import datetime
 
+import httpx
 from bs4 import BeautifulSoup
 
 from job_scout.models import Job, Source
@@ -18,47 +19,68 @@ from job_scout.scrapers.base import Scraper
 
 SEARCH_URL = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search"
 DETAIL_URL = "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/{job_id}"
-PAGE_SIZE = 25
 
 _JOB_ID_RE = re.compile(r"(\d{6,})")
 
 
 class LinkedInScraper(Scraper):
+    """LinkedIn answers bursts with 429, so requests go one at a time with a pause.
+    Once it blocks us we stop asking and keep whatever was already collected."""
+
     source = Source.LINKEDIN
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._lock = asyncio.Lock()
+        self.blocked = False
+
+    async def _paced_get(self, url: str, **kwargs) -> httpx.Response:
+        async with self._lock:
+            if self.blocked:
+                raise RuntimeError("LinkedIn is blocking requests")
+            try:
+                resp = await self.get(url, **kwargs)
+            except httpx.HTTPStatusError as exc:
+                self.blocked = exc.response.status_code in (429, 999)
+                raise
+            await asyncio.sleep(self.settings.search.linkedin_delay_seconds)
+            return resp
 
     async def scrape(self) -> list[Job]:
         s = self.settings.search
-        tasks = [
-            self._search(query, location)
-            for query in s.queries
-            for location in s.linkedin_locations
-        ]
-        pages = await asyncio.gather(*tasks)
-        return [job for page in pages for job in page]
-
-    async def _search(self, query: str, location: str) -> list[Job]:
-        s = self.settings.search
+        searches = [(q, loc) for q in self.settings.queries for loc in s.linkedin_locations]
+        offsets = dict.fromkeys(searches, 0)
         jobs: list[Job] = []
-        for page in range(s.linkedin_pages):
-            params = {
-                "keywords": query,
-                "location": location,
-                "f_TPR": f"r{s.max_age_hours * 3600}",
-                "sortBy": "DD",
-                "start": page * PAGE_SIZE,
-            }
-            resp = await self.get(SEARCH_URL, params=params)
-            batch = parse_search_results(resp.text)
-            jobs.extend(batch)
-            if len(batch) < PAGE_SIZE:
-                break
+        # First page of every search before anyone's second page, so a block
+        # part-way through still leaves every kind of role covered.
+        for _ in range(s.linkedin_pages):
+            for search in list(offsets):
+                params = {
+                    "keywords": search[0],
+                    "location": search[1],
+                    "f_TPR": f"r{s.max_age_hours * 3600}",
+                    "sortBy": "DD",
+                    "start": offsets[search],
+                }
+                try:
+                    resp = await self._paced_get(SEARCH_URL, params=params, attempts=4)
+                except httpx.HTTPError as exc:
+                    if not jobs:
+                        raise
+                    self.warning = f"stopped early after {len(jobs)} jobs: {type(exc).__name__}"
+                    return jobs
+                batch = parse_search_results(resp.text)
+                jobs.extend(batch)
+                offsets[search] += len(batch)
+                if not batch:
+                    del offsets[search]
         return jobs
 
     async def enrich(self, job: Job) -> Job:
-        if job.description or not job.external_id:
+        if job.description or not job.external_id or self.blocked:
             return job
         try:
-            resp = await self.get(DETAIL_URL.format(job_id=job.external_id), attempts=2)
+            resp = await self._paced_get(DETAIL_URL.format(job_id=job.external_id), attempts=2)
         except Exception:
             return job
         description = parse_job_detail(resp.text)

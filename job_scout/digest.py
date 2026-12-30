@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta, timezone
 from html import escape
 
+from job_scout.config import Track
 from job_scout.models import Job, RunStats, Source
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -31,7 +33,7 @@ def subject(prefix: str, jobs: list[Job], now: datetime | None = None) -> str:
     now = (now or datetime.now(timezone.utc)).astimezone(IST)
     slot = "Morning" if now.hour < 13 else "Evening"
     n = len(jobs)
-    return f"{prefix}: {n} new PM role{'s' if n != 1 else ''} · {slot} {now:%d %b}"
+    return f"{prefix}: {n} new role{'s' if n != 1 else ''} · {slot} {now:%d %b}"
 
 
 def render_text(jobs: list[Job], stats: RunStats) -> str:
@@ -50,8 +52,44 @@ def render_text(jobs: list[Job], stats: RunStats) -> str:
     return "\n".join(lines)
 
 
-def render_html(jobs: list[Job], stats: RunStats) -> str:
-    cards = "\n".join(_card(j) for j in jobs) or (
+def by_track(jobs: list[Job], tracks: list[Track]) -> list[tuple[str, list[Job]]]:
+    groups = [(t.label, [j for j in jobs if j.track == t.id]) for t in tracks]
+    return [(label, group) for label, group in groups if group]
+
+
+def experience_label(job: Job) -> str:
+    if job.exp_min is None:
+        return ""
+    years = f"{job.exp_min}–{job.exp_max}" if job.exp_max is not None else f"{job.exp_min}+"
+    return f"~{years} yrs (from title)" if job.exp_from_title else f"{years} yrs"
+
+
+def _md(text: str) -> str:
+    """Listing text goes into a GitHub issue: no formatting, links or @mentions."""
+    text = re.sub(r"([\\`*_\[\]<>|#~])", r"\\\1", text)
+    return text.replace("@", "@\u200b")
+
+
+def render_markdown(jobs: list[Job], tracks: list[Track], total: int) -> str:
+    lines = [f"**{total} new role{'s' if total != 1 else ''} at your experience level**", ""]
+    for label, group in by_track(jobs, tracks):
+        lines += [f"### {label} ({len(group)})", ""]
+        for job in group:
+            meta = " · ".join(_md(p) for p in (job.company, ", ".join(job.regions), experience_label(job)) if p)
+            score = f" · **{job.score:.0f}/10**" if job.score is not None else ""
+            lines.append(f"- {_md(job.title[:120])} · {meta}{score} · [Open job](<{job.url}>)")
+        lines.append("")
+    if total > len(jobs):
+        lines.append(f"…and {total - len(jobs)} more on the page.")
+    return "\n".join(lines)
+
+
+def render_html(jobs: list[Job], stats: RunStats, tracks: list[Track], total: int) -> str:
+    cards = "\n".join(
+        f'<h2 style="font-size:17px;margin:24px 0 10px">{escape(label)} ({len(group)})</h2>'
+        + "\n".join(_card(j) for j in group)
+        for label, group in by_track(jobs, tracks)
+    ) or (
         '<p style="color:#555">No new matching roles this run.</p>'
     )
     errors = ""
@@ -74,7 +112,7 @@ def render_html(jobs: list[Job], stats: RunStats) -> str:
 <body style="margin:0;padding:0;background:#f4f1ec">
 <div style="max-width:640px;margin:0 auto;padding:24px 16px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#2b2118">
   <h1 style="font-size:22px;margin:0 0 4px">Job Scout</h1>
-  <p style="margin:0 0 20px;color:#6b5d50;font-size:14px">{len(jobs)} new role{'s' if len(jobs) != 1 else ''} worth a look · Updated {updated}</p>
+  <p style="margin:0 0 20px;color:#6b5d50;font-size:14px">{total} new role{'s' if total != 1 else ''} worth a look · Updated {updated}</p>
   {unscored_note}
   {cards}
   <p style="margin-top:24px;color:#8c7f73;font-size:12px">{escape(_stats_line(stats))}</p>
@@ -101,7 +139,7 @@ def _card(job: Job) -> str:
             f'padding:2px 8px;border-radius:6px">{job.score:.0f}/10</span>'
         )
 
-    meta = " · ".join(escape(p) for p in (job.company, job.location) if p)
+    meta = " · ".join(escape(p) for p in (job.company, job.location, experience_label(job)) if p)
     posted = ""
     if job.posted_at:
         posted = f" · {job.posted_at.astimezone(IST):%d %b}"
@@ -113,6 +151,7 @@ def _card(job: Job) -> str:
     <a href="{escape(job.url, quote=True)}" style="font-size:16px;font-weight:600;color:#2b2118;text-decoration:none">{escape(job.title)}</a>
     <div style="margin-top:4px;font-size:13px;color:#6b5d50">{meta}{posted}</div>
     {reason}
+    <div style="margin-top:12px"><a href="{escape(job.url, quote=True)}" style="display:inline-block;background:#2b2118;color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:6px;text-decoration:none">Open on {label}</a></div>
     <div style="margin-top:10px">{badge}{also}</div>
   </div>"""
 

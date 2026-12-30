@@ -126,6 +126,9 @@ def dedup_cross_source(jobs: list[Job]) -> list[Job]:
         others = sorted({j.source for j in group[1:] if j.source != best.source}, key=SOURCE_PRIORITY.get)
         if others:
             best = best.model_copy(update={"also_seen_on": others})
+        places = list(dict.fromkeys(j.location for j in group if j.location))
+        if len(places) > 1:  # same role posted once per city
+            best = best.model_copy(update={"location": " / ".join(places)})
         out.append(best)
     return out
 
