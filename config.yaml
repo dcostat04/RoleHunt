@@ -4,19 +4,21 @@
 # Who you are and what you want. This is sent to the LLM as scoring context,
 # so be specific: seniority, domains, deal-breakers.
 profile: |
-  Around 4 years of experience in B2B SaaS and consumer fintech, based in Bengaluru, India.
+  27 months of full-time experience as a software engineer at a large bank, followed by a
+  master's degree with about 9 months of internships in product management and investment
+  banking. Count this as 2 years of experience, not 4; internships are a plus.
   Looking for any of these roles, at a level that suits that experience:
   Product Manager, Business Analyst, Consultant (management, business, strategy or product),
   and Strategist (strategy and operations, corporate strategy, founder's office).
-  Strong on discovery, analytics (SQL, Amplitude) and working with engineering on
-  technical products (APIs, developer tools, AI features).
+  Strong on digitising operations, workflow automation, requirements to launch, training
+  users, monitoring systems, incident and change management, and financial modelling (DCF).
   Open to roles anywhere in India, or remote roles that hire in India.
   Not interested in: project/program management, pure marketing, sales or recruitment roles,
-  internships, or roles requiring 10+ years of experience.
+  internships, or roles requiring more than 3 years of full-time experience.
 
 # Alerts only include jobs that suit this many years. The page starts from the same
 # number, and each visitor can change it there.
-experience_years: 4
+experience_years: 2
 
 sources:
   linkedin: true

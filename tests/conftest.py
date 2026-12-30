@@ -127,6 +127,7 @@ def settings(tmp_path) -> Settings:
         track.queries = track.queries[:1] if track.id == "product" else []
         track.wellfound_roles = track.wellfound_roles if track.id == "product" else []
     s.search.linkedin_delay_seconds = 0
+    s.experience_years = 4
     s.search.max_job_age_days = 100_000  # fixtures have fixed dates
     s.search.linkedin_locations = ["India"]
     s.search.linkedin_pages = 1
