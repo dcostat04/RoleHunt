@@ -122,6 +122,11 @@ def _jobs_from_apollo(apollo: dict) -> list[Job]:
         if obj.get("remote"):
             location = f"Remote{', ' + location if location else ''}"
 
+        hires_in = obj.get("acceptedRemoteLocationNames") or []
+        if obj.get("remote") and hires_in:
+            names = ["India"] if "India" in hires_in else hires_in[:3]
+            location += f" (hires in {', '.join(names)})"
+
         posted_at = None
         ts = obj.get("liveStartAt")
         if isinstance(ts, (int, float)):
@@ -129,7 +134,7 @@ def _jobs_from_apollo(apollo: dict) -> list[Job]:
 
         comp = obj.get("compensation") or ""
         description = "\n".join(
-            part for part in (startup.get("highConcept", ""), f"Compensation: {comp}" if comp else "",
+            part for part in (_experience_line(obj), startup.get("highConcept", ""), f"Compensation: {comp}" if comp else "",
                               _strip_html(obj.get("description", ""))) if part
         )
         jobs.append(
@@ -139,12 +144,20 @@ def _jobs_from_apollo(apollo: dict) -> list[Job]:
                 company=startup.get("name", ""),
                 location=location,
                 description=description,
+                salary=comp.split(" • ")[0],
                 url=f"https://wellfound.com/jobs/{job_id}" + (f"-{slug}" if slug else ""),
                 posted_at=posted_at,
                 external_id=str(job_id),
             )
         )
     return jobs
+
+
+def _experience_line(obj: dict) -> str:
+    low, high = obj.get("yearsExperienceMin"), obj.get("yearsExperienceMax")
+    if low is None:
+        return ""
+    return f"Experience: {low}-{high} years" if high else f"Experience: {low}+ years"
 
 
 def _strip_html(html: str) -> str:

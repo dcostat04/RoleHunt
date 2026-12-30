@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-from job_scout.models import Job
+from job_scout.models import Job, Source
 
 # Display name -> alternatives (regex, matched case-insensitively on word edges).
 SKILLS: dict[str, str] = {
@@ -89,7 +89,7 @@ _YEARS = re.compile(
 )
 _COMPANY_AGE = re.compile(r"\b(?:over|past|last|for|our|with more than|founded)\W+(?:the\W+)?(?:last\W+|past\W+)?$", re.IGNORECASE)
 _TITLE_LEVELS: list[tuple[str, int, int | None]] = [
-    (r"head|principal|staff|group product manager|engagement manager", 8, None),
+    (r"head|principal|(?<!of )staff|group product manager|engagement manager", 8, None),
     (r"lead", 6, None),
     (r"senior|sr", 4, None),
     (r"associate|junior|jr|apm|graduate|fresher|entry[- ]level", 0, 3),
@@ -147,6 +147,8 @@ def find_regions(job: Job, regions: dict[str, list[str]]) -> list[str]:
 
 def annotate(job: Job, regions: dict[str, list[str]]) -> Job:
     low, high, guessed = find_experience(job.title, job.description)
+    if guessed and job.source in (Source.HACKERNEWS, Source.TWITTER):
+        low, high, guessed = None, None, False  # those titles list several roles at once
     return job.model_copy(update={
         "regions": find_regions(job, regions),
         "skills": find_skills(f"{job.title}\n{job.description}"),

@@ -82,6 +82,8 @@ tracks:
 
 # Never shown, whichever role they match.
 exclude_everywhere: [intern, internship, trainee, recruiter, vp, vice president, director, unpaid]
+# Checked on every source, including Hacker News posts that list several roles at once.
+spam: [commission only, commission-only, closer, setter]
 
 # Stage 2: location matching. A job passes if its location (or, when the
 # source has no structured location, its title/description) mentions any of these.

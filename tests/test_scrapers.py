@@ -55,7 +55,9 @@ def test_wellfound_parsing():
     assert sr.location == "Bengaluru"
     assert sr.url == "https://wellfound.com/jobs/9001-senior-product-manager"
     assert "Lead our checkout product." in sr.description
-    assert by_id["9002"].location == "Remote, India"
+    assert by_id["9002"].location == "Remote, India (hires in India)"
+    assert sr.salary == "₹40L – ₹60L"
+    assert "Experience: 5+ years" in sr.description
 
 
 def test_wellfound_without_next_data():

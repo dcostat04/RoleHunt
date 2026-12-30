@@ -160,7 +160,7 @@ function card(j) {
   return el('article', {class:'job'},
     el('div', {}, el('h3', {}, j.title, isNew(j) && el('span', {class:'tag'}, 'New'), j.score != null && el('span', {class:'tag'}, `${Math.round(j.score)}/10 fit`)),
       el('p', {class:'soft'}, [j.company, j.location || 'Location not stated'].filter(Boolean).join(' · ')),
-      el('p', {class:'soft'}, [yearsLabel(j), j.posted && 'Posted '+ago(j.posted)].filter(Boolean).join(' · ')),
+      el('p', {class:'soft'}, [yearsLabel(j), j.salary, j.posted && 'Posted '+ago(j.posted)].filter(Boolean).join(' · ')),
       j.reason && el('p', {class:'soft'}, j.reason)),
     safe && el('a', {class:'go', href:j.url, target:'_blank', rel:'noopener noreferrer'}, `Open on ${j.source}`),
     resumeFix(j));

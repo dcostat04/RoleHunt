@@ -83,7 +83,9 @@ WELLFOUND_NEXT_DATA = {
                         "locationNames": {"type": "json", "json": ["Bengaluru"]},
                         "remote": False,
                         "liveStartAt": 1793900000,
-                        "compensation": "₹40L – ₹60L",
+                        "compensation": "₹40L – ₹60L • No equity",
+                        "yearsExperienceMin": 5,
+                        "yearsExperienceMax": None,
                         "description": "<p>Lead our checkout product.</p>",
                     },
                     "StartupResult:222": {
@@ -99,6 +101,7 @@ WELLFOUND_NEXT_DATA = {
                         "slug": "product-manager",
                         "locationNames": ["India"],
                         "remote": True,
+                        "acceptedRemoteLocationNames": ["India", "Nepal"],
                     },
                 }
             }

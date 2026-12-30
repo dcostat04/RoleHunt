@@ -64,6 +64,7 @@ def test_region_places_are_allowed_locations():
     ("Business Analyst", "Experience: 4+ yrs", (4, None, False)),
     ("Business Analyst", "For over 20 years we have built experience. Minimum 2 years experience", (2, None, False)),
     ("Principal Product Manager", "", (8, None, True)),
+    ("Chief of Staff", "", (None, None, False)),
     ("Business Analyst", "", (None, None, False)),
 ])
 def test_experience(title, text, expected):
@@ -104,3 +105,18 @@ def test_linkedin_searches_alternate_between_morning_and_evening():
     from job_scout.scrapers.linkedin import rotate
     morning, evening = 2.5 * 3600, 12.5 * 3600  # the two scheduled times, UTC
     assert {rotate([1, 2, 3, 4], morning)[0], rotate([1, 2, 3, 4], evening)[0]} == {1, 3}
+
+
+def test_commission_only_posts_are_dropped_from_every_source():
+    posts = [job("Commission-only Closer - Business Consulting", source=s) for s in (Source.HACKERNEWS, Source.LINKEDIN)]
+    assert TrackClassifier(CONFIG.tracks, CONFIG.exclude_everywhere, CONFIG.spam).apply(posts) == []
+
+
+def test_board_jobs_pick_up_new_details(tmp_path):
+    from job_scout.board import Board
+    from job_scout.pipeline import _refresh
+    board = Board(tmp_path / "b.json", 30)
+    board.put(job(track="analyst", score=8, first_seen=datetime.now(timezone.utc)))
+    _refresh(board, [job(description="Experience: 3+ years")], REGIONS)
+    kept, = board.jobs.values()
+    assert (kept.exp_min, kept.track, kept.score) == (3, "analyst", 8)

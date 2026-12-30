@@ -51,7 +51,8 @@ class KeywordFilter:
 class TrackClassifier:
     """Assigns each job to the first track whose title rules match; drops the rest."""
 
-    def __init__(self, tracks: list[Track], exclude_everywhere: list[str]):
+    def __init__(self, tracks: list[Track], exclude_everywhere: list[str], spam: list[str] = ()):
+        self.spam = _compile(list(spam))
         self.filters = [
             (t.id, KeywordFilter(Keywords(include=t.keywords.include,
                                           exclude=t.keywords.exclude + exclude_everywhere)))
@@ -61,6 +62,8 @@ class TrackClassifier:
     def apply(self, jobs: list[Job]) -> list[Job]:
         out = []
         for job in jobs:
+            if self.spam and self.spam.search(job.title):
+                continue
             track = next((tid for tid, f in self.filters if f.matches(job)), None)
             if track:
                 out.append(job.model_copy(update={"track": track}))

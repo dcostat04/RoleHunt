@@ -33,6 +33,7 @@ class Job(BaseModel):
     location: str = ""
     description: str = ""
     posted_at: datetime | None = None
+    salary: str = ""
     # Source-specific id (LinkedIn job id, HN comment id, tweet id...)
     external_id: str = ""
 

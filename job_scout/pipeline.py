@@ -85,7 +85,7 @@ async def run(settings: Settings, options: RunOptions | None = None) -> RunResul
         stats.after_cross_source = len(jobs)
 
         # --- Filter stage 1 + 2 --------------------------------------------------
-        jobs = TrackClassifier(settings.tracks, settings.exclude_everywhere).apply(jobs)
+        jobs = TrackClassifier(settings.tracks, settings.exclude_everywhere, settings.spam).apply(jobs)
         stats.after_keyword = len(jobs)
 
         location_filter = LocationFilter(settings.locations)
@@ -101,6 +101,7 @@ async def run(settings: Settings, options: RunOptions | None = None) -> RunResul
         # Listings whose text could not be read last time get another try.
         board = Board(settings.dedup.board_file, settings.search.max_job_age_days)
         board.prune()
+        _refresh(board, raw, regions)
         no_detail = [j for j in board.jobs.values() if not j.has_detail and j.source is Source.LINKEDIN]
         for job in await _enrich(no_detail[:DETAIL_RETRIES], scrapers):
             if job.description:
@@ -180,6 +181,18 @@ async def run(settings: Settings, options: RunOptions | None = None) -> RunResul
     result.seen_saved = True
     log.info("History: marked %d, pruned %d, total %d", len(to_mark), pruned, len(store.entries))
     return result
+
+
+def _refresh(board: Board, raw: list[Job], regions: dict[str, list[str]]) -> None:
+    """Re-read listed jobs from today's scrape, so edits and better parsing show up."""
+    for fresh in dedup_by_url(raw):
+        old = board.jobs.get(normalize_url(fresh.url))
+        if old is None or not fresh.description:
+            continue
+        kept = {f: getattr(old, f) for f in ("track", "score", "reason", "also_seen_on", "first_seen")}
+        if " / " in old.location:  # merged from several cities
+            kept["location"] = old.location
+        board.put(annotate(fresh.model_copy(update=kept), regions))
 
 
 def _with_summary(job: Job) -> Job:

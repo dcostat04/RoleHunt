@@ -117,6 +117,7 @@ class Settings(BaseModel):
               wellfound_roles=["product-manager"], keywords=Keywords())
     ]
     exclude_everywhere: list[str] = []
+    spam: list[str] = []
     locations: Locations = Locations()
     llm: LLM = LLM()
     dedup: Dedup = Dedup()

@@ -39,7 +39,7 @@ def build(out_dir: Path, jobs: list[Job], stats: RunStats, settings: Settings) -
 def _public(job: Job) -> dict:
     return {
         "title": job.title[:160], "company": job.company, "location": job.location, "url": job.url,
-        "source": SOURCE_LABEL[job.source][0], "track": job.track, "regions": job.regions,
+        "salary": job.salary, "source": SOURCE_LABEL[job.source][0], "track": job.track, "regions": job.regions,
         "skills": job.skills, "expMin": job.exp_min, "expMax": job.exp_max, "expGuess": job.exp_from_title,
         "detail": job.has_detail, "score": job.score, "reason": job.reason,
         "posted": job.posted_at.isoformat() if job.posted_at else None,

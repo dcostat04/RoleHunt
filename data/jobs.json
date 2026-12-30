@@ -2,22 +2,6 @@
  "version": 1,
  "jobs": [
   {
-   "source": "hasjob",
-   "title": "Commission-only Closer / Setter – Business Consulting (40% per sale) – Remote Worldwide",
-   "url": "https://hasjob.co/mail.grokbot.com/zu6f3",
-   "posted_at": "2026-12-10T15:28:14.680589Z",
-   "external_id": "zu6f3",
-   "track": "consultant",
-   "regions": [
-    "Remote"
-   ],
-   "skills": [
-    "Process improvement"
-   ],
-   "has_detail": true,
-   "first_seen": "2026-12-30T18:21:01Z"
-  },
-  {
    "source": "linkedin",
    "title": "IT&Data Product Analyst SCP",
    "url": "https://www.linkedin.com/jobs/view/4483248949",
@@ -347,24 +331,6 @@
    ],
    "exp_min": 8,
    "exp_from_title": true,
-   "has_detail": true,
-   "first_seen": "2026-12-30T18:21:01Z"
-  },
-  {
-   "source": "hackernews",
-   "title": "Commission-only Closer / Setter",
-   "url": "https://news.ycombinator.com/item?id=50838749",
-   "company": "MLT Business Consulting",
-   "location": "REMOTE (worldwide)",
-   "posted_at": "2026-12-10T14:33:52Z",
-   "external_id": "50838749",
-   "track": "consultant",
-   "regions": [
-    "Remote"
-   ],
-   "skills": [
-    "Process improvement"
-   ],
    "has_detail": true,
    "first_seen": "2026-12-30T18:21:01Z"
   },
@@ -939,23 +905,6 @@
    "track": "analyst",
    "regions": [
     "Delhi NCR"
-   ],
-   "first_seen": "2026-12-30T18:21:01Z"
-  },
-  {
-   "source": "wellfound",
-   "title": "Business Development Consultant (Commission Only)",
-   "url": "https://wellfound.com/jobs/5431920-business-development-consultant-commission-only",
-   "company": "Keel Softworks",
-   "location": "Remote, United States",
-   "posted_at": "2026-12-27T15:46:39Z",
-   "external_id": "5431920",
-   "track": "consultant",
-   "regions": [
-    "Remote (based abroad)"
-   ],
-   "skills": [
-    "Business development"
    ],
    "first_seen": "2026-12-30T18:21:01Z"
   },
