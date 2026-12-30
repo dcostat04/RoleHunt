@@ -3,6 +3,66 @@
  "jobs": [
   {
    "source": "linkedin",
+   "title": "Product Analyst",
+   "url": "https://www.linkedin.com/jobs/view/4323074577",
+   "company": "UPS",
+   "location": "Chennai, Tamil Nadu, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4323074577",
+   "track": "analyst",
+   "regions": [
+    "Chennai"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Consultant - Business Consulting PI - GOV - CNS - BC - Transformation Delivery - New Delhi",
+   "url": "https://www.linkedin.com/jobs/view/4435690032",
+   "company": "EY",
+   "location": "Delhi, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4435690032",
+   "track": "consultant",
+   "regions": [
+    "Delhi NCR"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Manager - Business Consulting PI - TMT - CNS - BC - FINANCE - Mumbai",
+   "url": "https://www.linkedin.com/jobs/view/4473648725",
+   "company": "EY",
+   "location": "Mumbai, Maharashtra, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4473648725",
+   "track": "consultant",
+   "regions": [
+    "Mumbai"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Digital Product Manager I",
+   "url": "https://www.linkedin.com/jobs/view/4482956019",
+   "company": "IDFC FIRST Bank",
+   "location": "Mumbai, Maharashtra, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4482956019",
+   "track": "product",
+   "regions": [
+    "Mumbai"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
    "title": "IT&Data Product Analyst SCP",
    "url": "https://www.linkedin.com/jobs/view/4483248949",
    "company": "Infosys",
@@ -81,6 +141,112 @@
   },
   {
    "source": "linkedin",
+   "title": "Dev Business Analyst (WMS)",
+   "url": "https://www.linkedin.com/jobs/view/4497425855",
+   "company": "Infor",
+   "location": "Hyderabad, Telangana, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4497425855",
+   "track": "analyst",
+   "regions": [
+    "Hyderabad"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Product Manager",
+   "url": "https://www.linkedin.com/jobs/view/4497915948",
+   "company": "PhonePe",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4497915948",
+   "track": "product",
+   "regions": [
+    "Bengaluru"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Product Manager-Customer Contact Experience Services",
+   "url": "https://www.linkedin.com/jobs/view/4497999149",
+   "company": "EY",
+   "location": "Kochi, Kerala, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4497999149",
+   "track": "product",
+   "regions": [
+    "Elsewhere in India"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Lead, Business Analyst - ITAD",
+   "url": "https://www.linkedin.com/jobs/view/4498452586",
+   "company": "Ingram Micro",
+   "location": "Mumbai Metropolitan Region",
+   "posted_at": "2026-12-29T00:00:00",
+   "external_id": "4498452586",
+   "track": "analyst",
+   "regions": [
+    "Mumbai"
+   ],
+   "exp_min": 6,
+   "exp_from_title": true,
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Product Manager",
+   "url": "https://www.linkedin.com/jobs/view/4498698931",
+   "company": "NielsenIQ",
+   "location": "Pune/Pimpri-Chinchwad Area",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4498698931",
+   "track": "product",
+   "regions": [
+    "Pune"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Product Manager",
+   "url": "https://www.linkedin.com/jobs/view/4499016205",
+   "company": "NielsenIQ",
+   "location": "Pune/Pimpri-Chinchwad Area",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4499016205",
+   "track": "product",
+   "regions": [
+    "Pune"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Product Manager, GPay",
+   "url": "https://www.linkedin.com/jobs/view/4499028048",
+   "company": "Google",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4499028048",
+   "track": "product",
+   "regions": [
+    "Bengaluru"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
    "title": "Specialist, Product Management – Forecasting Products",
    "url": "https://www.linkedin.com/jobs/view/4500018430",
    "company": "MSD",
@@ -98,6 +264,24 @@
   },
   {
    "source": "linkedin",
+   "title": "Business Transformation Consultant-Change Management",
+   "url": "https://www.linkedin.com/jobs/view/4500241061",
+   "company": "IBM",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4500241061",
+   "track": "consultant",
+   "regions": [
+    "Bengaluru"
+   ],
+   "skills": [
+    "Change management",
+    "Digital transformation"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
    "title": "Product Analyst",
    "url": "https://www.linkedin.com/jobs/view/4503955770",
    "company": "Angara Ecommerce Pvt. Ltd.",
@@ -109,6 +293,34 @@
     "Elsewhere in India"
    ],
    "first_seen": "2026-12-30T18:21:01Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Business Analyst",
+   "url": "https://www.linkedin.com/jobs/view/4505348471",
+   "company": "TalentRabbit",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4505348471",
+   "track": "analyst",
+   "regions": [
+    "Bengaluru"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Business Analyst",
+   "url": "https://www.linkedin.com/jobs/view/4505351457",
+   "company": "Techwave",
+   "location": "Hyderabad, Telangana, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4505351457",
+   "track": "analyst",
+   "regions": [
+    "Hyderabad"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
   },
   {
    "source": "linkedin",
@@ -142,6 +354,62 @@
   },
   {
    "source": "linkedin",
+   "title": "Knowledge Services Consultant",
+   "url": "https://www.linkedin.com/jobs/view/4506256671",
+   "company": "Infosys",
+   "location": "Bengaluru East, Karnataka, India",
+   "posted_at": "2026-12-29T00:00:00",
+   "external_id": "4506256671",
+   "track": "consultant",
+   "regions": [
+    "Bengaluru"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Tech Transformation Management Consultant",
+   "url": "https://www.linkedin.com/jobs/view/4506259425",
+   "company": "Infosys",
+   "location": "Bengaluru East, Karnataka, India",
+   "posted_at": "2026-12-29T00:00:00",
+   "external_id": "4506259425",
+   "track": "consultant",
+   "regions": [
+    "Bengaluru"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Business Analyst – Veeva Vault",
+   "url": "https://www.linkedin.com/jobs/view/4506279877",
+   "company": "Talentgigs",
+   "location": "Hyderabad, Telangana, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4506279877",
+   "track": "analyst",
+   "regions": [
+    "Hyderabad"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Strategy & Investments, Founder's Office",
+   "url": "https://www.linkedin.com/jobs/view/4506294759",
+   "company": "Tracker Suite",
+   "location": "Noida, Uttar Pradesh, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4506294759",
+   "track": "strategist",
+   "regions": [
+    "Delhi NCR"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
    "title": "Product Owner",
    "url": "https://www.linkedin.com/jobs/view/4506501840",
    "company": "AK Consultants",
@@ -153,6 +421,20 @@
     "Elsewhere in India"
    ],
    "first_seen": "2026-12-30T18:21:01Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Business Analyst ( Healthcare Domain )",
+   "url": "https://www.linkedin.com/jobs/view/4506504280",
+   "company": "Thrymr Software",
+   "location": "Hyderabad, Telangana, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4506504280",
+   "track": "analyst",
+   "regions": [
+    "Hyderabad"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
   },
   {
    "source": "linkedin",
@@ -173,6 +455,39 @@
   },
   {
    "source": "linkedin",
+   "title": "Sr. Business Analyst cum Executive Assistant to Chairman",
+   "url": "https://www.linkedin.com/jobs/view/4506513499",
+   "company": "YO IT Consulting",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4506513499",
+   "track": "analyst",
+   "regions": [
+    "Bengaluru"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Business Strategy Analyst J129",
+   "url": "https://www.linkedin.com/jobs/view/4506519125",
+   "company": "Jobaaj.com",
+   "location": "Hyderabad, Telangana, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4506519125",
+   "track": "strategist",
+   "regions": [
+    "Hyderabad"
+   ],
+   "skills": [
+    "Strategic planning"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
    "title": "D365 CRM Functional Consultant/Dynamics 365 Product Owner",
    "url": "https://www.linkedin.com/jobs/view/4506522267",
    "company": "HandBuiltApps",
@@ -184,6 +499,65 @@
     "Elsewhere in India"
    ],
    "first_seen": "2026-12-30T18:21:01Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Chief of Staff",
+   "url": "https://www.linkedin.com/jobs/view/4506522566",
+   "company": "Caladium Systems",
+   "location": "Chennai, Tamil Nadu, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4506522566",
+   "track": "strategist",
+   "regions": [
+    "Chennai"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "SAP Business Analyst",
+   "url": "https://www.linkedin.com/jobs/view/4506528589",
+   "company": "Talentgigs",
+   "location": "Chennai, Tamil Nadu, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4506528589",
+   "track": "analyst",
+   "regions": [
+    "Chennai"
+   ],
+   "skills": [
+    "SAP"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Executive Operations Partner – Founder’s Office",
+   "url": "https://www.linkedin.com/jobs/view/4506533305",
+   "company": "Caladium Systems",
+   "location": "Chennai, Tamil Nadu, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4506533305",
+   "track": "strategist",
+   "regions": [
+    "Chennai"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Product Manager – Tickertape",
+   "url": "https://www.linkedin.com/jobs/view/4507069732",
+   "company": "smallcase",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-29T00:00:00",
+   "external_id": "4507069732",
+   "track": "product",
+   "regions": [
+    "Bengaluru"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
   },
   {
    "source": "linkedin",
@@ -215,6 +589,20 @@
   },
   {
    "source": "linkedin",
+   "title": "Chief of Staff to the Co-Founder and Group CEO",
+   "url": "https://www.linkedin.com/jobs/view/4507365379",
+   "company": "Mynd Integrated Solutions Pvt. Ltd.",
+   "location": "Gurugram, Haryana, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4507365379",
+   "track": "strategist",
+   "regions": [
+    "Delhi NCR"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
    "title": "Data Product Analyst",
    "url": "https://www.linkedin.com/jobs/view/4507369987",
    "company": "CredHive",
@@ -242,6 +630,50 @@
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
+   "source": "linkedin",
+   "title": "Senior Product Manager, Amazon Now",
+   "url": "https://www.linkedin.com/jobs/view/4507378150",
+   "company": "Amazon",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4507378150",
+   "track": "product",
+   "regions": [
+    "Bengaluru"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Product Manager, Data Products",
+   "url": "https://www.linkedin.com/jobs/view/4507381596",
+   "company": "CredHive",
+   "location": "New Delhi, Delhi, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4507381596",
+   "track": "product",
+   "regions": [
+    "Delhi NCR"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Product Manager",
+   "url": "https://www.linkedin.com/jobs/view/4507501149",
+   "company": "Accenture in India",
+   "location": "Hyderabad, Telangana, India",
+   "posted_at": "2026-12-30T00:00:00",
+   "external_id": "4507501149",
+   "track": "product",
+   "regions": [
+    "Hyderabad"
+   ],
+   "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
    "source": "hackernews",
    "title": "Senior Technical Product Manager",
    "url": "https://news.ycombinator.com/item?id=50718784",
@@ -257,8 +689,6 @@
     "Product discovery",
     "Wireframes"
    ],
-   "exp_min": 4,
-   "exp_from_title": true,
    "has_detail": true,
    "first_seen": "2026-12-30T18:21:01Z"
   },
@@ -308,8 +738,6 @@
     "Elsewhere in India",
     "Remote"
    ],
-   "exp_min": 8,
-   "exp_from_title": true,
    "has_detail": true,
    "first_seen": "2026-12-30T18:21:01Z"
   },
@@ -329,8 +757,6 @@
     "Dashboards",
     "APIs"
    ],
-   "exp_min": 8,
-   "exp_from_title": true,
    "has_detail": true,
    "first_seen": "2026-12-30T18:21:01Z"
   },
@@ -341,6 +767,7 @@
    "company": "Binocs.co",
    "location": "Bengaluru",
    "posted_at": "2026-12-11T17:31:01Z",
+   "salary": "₹1.2L – ₹24L",
    "external_id": "3528356",
    "track": "product",
    "regions": [
@@ -350,8 +777,6 @@
     "Due diligence"
    ],
    "exp_min": 0,
-   "exp_max": 3,
-   "exp_from_title": true,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -361,13 +786,13 @@
    "company": "SciSpace",
    "location": "Bengaluru",
    "posted_at": "2026-12-18T14:22:15Z",
+   "salary": "₹35L – ₹55L",
    "external_id": "4118812",
    "track": "product",
    "regions": [
     "Bengaluru"
    ],
    "exp_min": 4,
-   "exp_from_title": true,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -377,6 +802,7 @@
    "company": "Binocs.co",
    "location": "Bengaluru",
    "posted_at": "2026-12-03T17:30:40Z",
+   "salary": "₹17L – ₹35L",
    "external_id": "4287235",
    "track": "product",
    "regions": [
@@ -385,6 +811,7 @@
    "skills": [
     "Due diligence"
    ],
+   "exp_min": 2,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -408,11 +835,13 @@
    "company": "DALE Campus",
    "location": "Remote, Bogota, Guatemala City, Mexico City, Lima Region",
    "posted_at": "2026-11-30T23:18:32Z",
+   "salary": "$45k – $50k",
    "external_id": "5150980",
    "track": "analyst",
    "regions": [
     "Remote (based abroad)"
    ],
+   "exp_min": 3,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -437,13 +866,15 @@
    "title": "Business Analyst",
    "url": "https://wellfound.com/jobs/5163436-business-analyst",
    "company": "Infobell IT Solutions",
-   "location": "Remote, Texas",
+   "location": "Remote, Texas (hires in United States)",
    "posted_at": "2026-12-02T16:25:37Z",
+   "salary": "$90k – $115k",
    "external_id": "5163436",
    "track": "analyst",
    "regions": [
     "Remote (based abroad)"
    ],
+   "exp_min": 2,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -451,14 +882,16 @@
    "title": "Business Analyst (EHR)",
    "url": "https://wellfound.com/jobs/5172620-business-analyst-ehr",
    "company": "Fx31 Labs Ahmedabad",
-   "location": "Remote, Ahmedabad",
+   "location": "Remote, Ahmedabad (hires in India)",
    "posted_at": "2026-12-03T07:34:45Z",
+   "salary": "₹9L – ₹12L",
    "external_id": "5172620",
    "track": "analyst",
    "regions": [
     "Ahmedabad",
     "Remote"
    ],
+   "exp_min": 3,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -473,6 +906,7 @@
    "regions": [
     "Delhi NCR"
    ],
+   "exp_min": 4,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -487,6 +921,7 @@
    "regions": [
     "Mumbai"
    ],
+   "exp_min": 2,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -496,11 +931,13 @@
    "company": "Xempla",
    "location": "Kolkata, kolkata Airport Quarters, Kolkata, Kolkata, Kolkata",
    "posted_at": "2026-12-09T15:16:59Z",
+   "salary": "₹7L – ₹10L",
    "external_id": "5269050",
    "track": "product",
    "regions": [
     "Kolkata"
    ],
+   "exp_min": 1,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -508,13 +945,15 @@
    "title": "⭐ Business Consultant | Remote (United Kingdom)",
    "url": "https://wellfound.com/jobs/5269063-business-consultant-remote-united-kingdom",
    "company": "Living Infinitely",
-   "location": "Remote, London",
+   "location": "Remote, London (hires in Europe)",
    "posted_at": "2026-12-09T15:54:35Z",
+   "salary": "$70k – $100k",
    "external_id": "5269063",
    "track": "consultant",
    "regions": [
     "Remote (based abroad)"
    ],
+   "exp_min": 8,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -524,13 +963,12 @@
    "company": "Bhavana Group",
    "location": "Hyderabad",
    "posted_at": "2026-12-09T19:44:03Z",
+   "salary": "₹18L – ₹26L",
    "external_id": "5269094",
    "track": "strategist",
    "regions": [
     "Hyderabad"
    ],
-   "exp_min": 8,
-   "exp_from_title": true,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -540,6 +978,7 @@
    "company": "Pair Team",
    "location": "Remote",
    "posted_at": "2026-12-12T11:11:22Z",
+   "salary": "$225k – $260k",
    "external_id": "5308166",
    "track": "product",
    "regions": [
@@ -554,8 +993,9 @@
    "title": "Business Analyst – Founder's Office (females only)",
    "url": "https://wellfound.com/jobs/5314818-business-analyst-founder-s-office-females-only",
    "company": "Omnepat Enterprises",
-   "location": "Remote, Hyderabad, Bangalore Urban",
+   "location": "Remote, Hyderabad, Bangalore Urban (hires in India)",
    "posted_at": "2026-12-14T10:21:01Z",
+   "salary": "₹5L – ₹10L",
    "external_id": "5314818",
    "track": "analyst",
    "regions": [
@@ -563,6 +1003,7 @@
     "Hyderabad",
     "Remote"
    ],
+   "exp_min": 0,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -580,6 +1021,7 @@
    "skills": [
     "SaaS"
    ],
+   "exp_min": 3,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -587,8 +1029,9 @@
    "title": "Lead Product Manager, Private Markets Accounting",
    "url": "https://wellfound.com/jobs/5318779-lead-product-manager-private-markets-accounting",
    "company": "Juniper Square",
-   "location": "Remote, United States",
+   "location": "Remote, United States (hires in United States)",
    "posted_at": "2026-12-15T12:28:09Z",
+   "salary": "$200k – $230k",
    "external_id": "5318779",
    "track": "product",
    "regions": [
@@ -603,13 +1046,15 @@
    "title": "Product Manager",
    "url": "https://wellfound.com/jobs/5322949-product-manager",
    "company": "Presidio",
-   "location": "Remote, Mill Valley",
+   "location": "Remote, Mill Valley (hires in Canada, United States, United Kingdom)",
    "posted_at": "2026-12-16T00:24:03Z",
+   "salary": "$100k – $150k",
    "external_id": "5322949",
    "track": "product",
    "regions": [
     "Remote (based abroad)"
    ],
+   "exp_min": 4,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -619,12 +1064,14 @@
    "company": "endurace.pro",
    "location": "Remote, Bengaluru",
    "posted_at": "2026-12-17T16:15:25Z",
+   "salary": "$50k – $80k",
    "external_id": "5373909",
    "track": "product",
    "regions": [
     "Bengaluru",
     "Remote"
    ],
+   "exp_min": 1,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -632,7 +1079,7 @@
    "title": "Business Analyst",
    "url": "https://wellfound.com/jobs/5375058-business-analyst",
    "company": "Prachub",
-   "location": "Remote, San Francisco",
+   "location": "Remote, San Francisco (hires in United States)",
    "posted_at": "2026-12-18T01:02:36Z",
    "external_id": "5375058",
    "track": "analyst",
@@ -646,7 +1093,7 @@
    "title": "Junior Business Analyst",
    "url": "https://wellfound.com/jobs/5375060-junior-business-analyst",
    "company": "Prachub",
-   "location": "Remote, San Francisco",
+   "location": "Remote, San Francisco (hires in United States)",
    "posted_at": "2026-12-18T01:02:45Z",
    "external_id": "5375060",
    "track": "analyst",
@@ -665,11 +1112,13 @@
    "company": "Dot Media",
    "location": "Mumbai",
    "posted_at": "2026-12-18T11:30:34Z",
+   "salary": "No equity",
    "external_id": "5376022",
    "track": "product",
    "regions": [
     "Mumbai"
    ],
+   "exp_min": 2,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -679,6 +1128,7 @@
    "company": "EarnIn",
    "location": "Mountain View / Remote",
    "posted_at": "2026-12-18T21:08:48Z",
+   "salary": "$229k – $280k",
    "external_id": "5376568",
    "track": "product",
    "regions": [
@@ -695,13 +1145,13 @@
    "company": "Cozl Labs",
    "location": "Remote, London",
    "posted_at": "2026-12-19T23:55:42Z",
+   "salary": "£150k – £150k",
    "external_id": "5376943",
    "track": "strategist",
    "regions": [
     "Remote (based abroad)"
    ],
-   "exp_min": 8,
-   "exp_from_title": true,
+   "exp_min": 3,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -711,14 +1161,13 @@
    "company": "Arivihan Technologies",
    "location": "Indore",
    "posted_at": "2026-12-21T13:48:42Z",
+   "salary": "₹3L – ₹5L",
    "external_id": "5377301",
    "track": "product",
    "regions": [
     "Elsewhere in India"
    ],
-   "exp_min": 0,
-   "exp_max": 3,
-   "exp_from_title": true,
+   "exp_min": 1,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -726,8 +1175,9 @@
    "title": "Principal Product Manager, Payments & Commerce",
    "url": "https://wellfound.com/jobs/5378755-principal-product-manager-payments-commerce",
    "company": "Moxie",
-   "location": "Remote, Brooklyn",
+   "location": "Remote, Brooklyn (hires in United States)",
    "posted_at": "2026-12-22T00:22:09Z",
+   "salary": "$180k – $220k",
    "external_id": "5378755",
    "track": "product",
    "regions": [
@@ -745,8 +1195,9 @@
    "title": "Product Manager, Sales & Customer Solutions",
    "url": "https://wellfound.com/jobs/5378757-product-manager-sales-customer-solutions",
    "company": "Moxie",
-   "location": "Remote, Brooklyn",
+   "location": "Remote, Brooklyn (hires in United States)",
    "posted_at": "2026-12-22T00:22:11Z",
+   "salary": "$180k – $220k",
    "external_id": "5378757",
    "track": "product",
    "regions": [
@@ -759,14 +1210,16 @@
    "title": "Product Manager",
    "url": "https://wellfound.com/jobs/5381573-product-manager",
    "company": "Save8",
-   "location": "Remote, Gurgaon",
+   "location": "Remote, Gurgaon (hires in India)",
    "posted_at": "2026-12-22T07:23:23Z",
+   "salary": "₹18L – ₹36L",
    "external_id": "5381573",
    "track": "product",
    "regions": [
     "Delhi NCR",
     "Remote"
    ],
+   "exp_min": 2,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -774,17 +1227,16 @@
    "title": "Associate Product Manager",
    "url": "https://wellfound.com/jobs/5381613-product-manager-clone",
    "company": "Save8",
-   "location": "Remote, Gurgaon",
+   "location": "Remote, Gurgaon (hires in India)",
    "posted_at": "2026-12-22T07:23:31Z",
+   "salary": "₹12L – ₹18L",
    "external_id": "5381613",
    "track": "product",
    "regions": [
     "Delhi NCR",
     "Remote"
    ],
-   "exp_min": 0,
-   "exp_max": 3,
-   "exp_from_title": true,
+   "exp_min": 1,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -792,13 +1244,15 @@
    "title": "Business Analyst",
    "url": "https://wellfound.com/jobs/5383512-business-analyst",
    "company": "SalesCode.ai",
-   "location": "Remote, Mexico City",
+   "location": "Remote, Mexico City (hires in Argentina, Mexico City, Mexico)",
    "posted_at": "2026-12-22T11:28:47Z",
+   "salary": "$12k – $42k",
    "external_id": "5383512",
    "track": "analyst",
    "regions": [
     "Remote (based abroad)"
    ],
+   "exp_min": 1,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -808,6 +1262,7 @@
    "company": "Labra.io",
    "location": "Bengaluru",
    "posted_at": "2026-12-22T13:58:35Z",
+   "salary": "₹35L – ₹40L",
    "external_id": "5384554",
    "track": "product",
    "regions": [
@@ -816,6 +1271,7 @@
    "skills": [
     "SaaS"
    ],
+   "exp_min": 4,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -837,15 +1293,16 @@
    "title": "Sr Business Analyst",
    "url": "https://wellfound.com/jobs/5388170-sr-business-analyst",
    "company": "Gartner",
-   "location": "Remote, Stamford",
+   "location": "Remote, Stamford (hires in Stamford, Connecticut)",
    "posted_at": "2026-12-19T00:00:00Z",
+   "salary": "$72k – $100k",
    "external_id": "5388170",
    "track": "analyst",
    "regions": [
     "Remote (based abroad)"
    ],
-   "exp_min": 4,
-   "exp_from_title": true,
+   "exp_min": 2,
+   "exp_max": 4,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -855,15 +1312,14 @@
    "company": "BluCypher",
    "location": "Remote, Visakhapatnam, Bangalore Urban",
    "posted_at": "2026-12-24T06:46:07Z",
+   "salary": "₹3L – ₹3.6L",
    "external_id": "5389352",
    "track": "product",
    "regions": [
     "Bengaluru",
     "Remote"
    ],
-   "exp_min": 0,
-   "exp_max": 3,
-   "exp_from_title": true,
+   "exp_min": 1,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -871,8 +1327,9 @@
    "title": "Order Operations Analyst",
    "url": "https://wellfound.com/jobs/5389483-order-operations-analyst",
    "company": "Juniper Square",
-   "location": "Remote, United States",
+   "location": "Remote, United States (hires in United States)",
    "posted_at": "2026-12-24T00:29:21Z",
+   "salary": "$73k – $83k",
    "external_id": "5389483",
    "track": "analyst",
    "regions": [
@@ -887,11 +1344,13 @@
    "company": "Zethic",
    "location": "Bangalore Urban",
    "posted_at": "2026-12-24T11:07:16Z",
+   "salary": "₹4.5L – ₹5.5L",
    "external_id": "5389619",
    "track": "analyst",
    "regions": [
     "Bengaluru"
    ],
+   "exp_min": 1,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -901,11 +1360,13 @@
    "company": "Antino",
    "location": "Gurgaon",
    "posted_at": "2026-12-24T12:43:24Z",
+   "salary": "₹8L – ₹10L",
    "external_id": "5389651",
    "track": "analyst",
    "regions": [
     "Delhi NCR"
    ],
+   "exp_min": 3,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -915,11 +1376,13 @@
    "company": "Antino",
    "location": "Gurgaon",
    "posted_at": "2026-12-28T10:08:34Z",
+   "salary": "No equity",
    "external_id": "5434366",
    "track": "product",
    "regions": [
     "Delhi NCR"
    ],
+   "exp_min": 2,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -927,8 +1390,9 @@
    "title": "Business Analyst",
    "url": "https://wellfound.com/jobs/5434500-key-account-executive-clone",
    "company": "ShopNavi",
-   "location": "Remote, Bengaluru",
+   "location": "Remote, Bengaluru (hires in India)",
    "posted_at": "2026-12-28T15:51:45Z",
+   "salary": "₹14.4L – ₹14.4L",
    "external_id": "5434500",
    "track": "analyst",
    "regions": [
@@ -938,6 +1402,7 @@
    "skills": [
     "E-commerce"
    ],
+   "exp_min": 3,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -945,8 +1410,9 @@
    "title": "Product Manager",
    "url": "https://wellfound.com/jobs/5434579-product-designer-clone",
    "company": "ShopNavi",
-   "location": "Remote, Bengaluru",
+   "location": "Remote, Bengaluru (hires in India)",
    "posted_at": "2026-12-28T16:41:00Z",
+   "salary": "₹14.4L – ₹14.4L",
    "external_id": "5434579",
    "track": "product",
    "regions": [
@@ -956,6 +1422,7 @@
    "skills": [
     "E-commerce"
    ],
+   "exp_min": 3,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -963,8 +1430,9 @@
    "title": "Business Consultant",
    "url": "https://wellfound.com/jobs/5434607-agile-coach-clone",
    "company": "ShopNavi",
-   "location": "Remote, Bengaluru",
+   "location": "Remote, Bengaluru (hires in India)",
    "posted_at": "2026-12-28T17:00:06Z",
+   "salary": "₹14.4L – ₹14.4L",
    "external_id": "5434607",
    "track": "consultant",
    "regions": [
@@ -974,6 +1442,7 @@
    "skills": [
     "E-commerce"
    ],
+   "exp_min": 3,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -981,8 +1450,9 @@
    "title": "Senior Business Analyst",
    "url": "https://wellfound.com/jobs/5434941-senior-data-analyst-clone",
    "company": "ShopNavi",
-   "location": "Remote, Bengaluru",
+   "location": "Remote, Bengaluru (hires in India)",
    "posted_at": "2026-12-28T19:41:15Z",
+   "salary": "₹14.4L – ₹14.4L",
    "external_id": "5434941",
    "track": "analyst",
    "regions": [
@@ -992,8 +1462,7 @@
    "skills": [
     "E-commerce"
    ],
-   "exp_min": 4,
-   "exp_from_title": true,
+   "exp_min": 3,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -1001,15 +1470,15 @@
    "title": "Senior Product Manager",
    "url": "https://wellfound.com/jobs/5435015-associate-junior-account-executive-clone",
    "company": "Boost My School",
-   "location": "Remote, Remote",
+   "location": "Remote, Remote (hires in United States)",
    "posted_at": "2026-12-28T23:40:21Z",
+   "salary": "$174k – $201k",
    "external_id": "5435015",
    "track": "product",
    "regions": [
-    "Remote"
+    "Remote (based abroad)"
    ],
-   "exp_min": 4,
-   "exp_from_title": true,
+   "exp_min": 5,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -1017,8 +1486,9 @@
    "title": "Staff Product Manager",
    "url": "https://wellfound.com/jobs/5459602-staff-product-manager",
    "company": "Moxie",
-   "location": "Remote, Brooklyn",
+   "location": "Remote, Brooklyn (hires in United States)",
    "posted_at": "2026-12-30T12:22:32Z",
+   "salary": "$216k – $264k",
    "external_id": "5459602",
    "track": "product",
    "regions": [
