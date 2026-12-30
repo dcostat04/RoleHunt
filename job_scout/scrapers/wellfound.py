@@ -113,6 +113,7 @@ def _jobs_from_apollo(apollo: dict) -> list[Job]:
         if not title or not job_id:
             continue
 
+        if len(jobs) < 3: log.info("PROBE %s", json.dumps(obj)[:2500])
         startup = owner.get(key) or _deref(apollo, obj.get("startup")) or {}
         slug = obj.get("slug") or ""
         locations = obj.get("locationNames") or []

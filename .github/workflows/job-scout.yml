@@ -51,7 +51,7 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
         run: |
-          python -m job_scout ${{ inputs.dry_run && '--dry-run' || '' }}
+          python -m job_scout --sources wellfound ${{ inputs.dry_run && '--dry-run' || '' }}
 
       - name: Upload digest preview
         if: always()
