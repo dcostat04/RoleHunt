@@ -8,6 +8,8 @@ import pytest
 import respx
 
 from job_scout import pipeline
+from job_scout.config import Secrets
+from job_scout.emailer import EmailConfigError
 from job_scout.pipeline import RunOptions
 
 from conftest import HN_ITEM, HN_SEARCH, TWEETS, fixture_text, wellfound_html
@@ -125,3 +127,21 @@ async def test_missing_x_token_skips_twitter(settings, sent):
         result = await pipeline.run(settings, RunOptions(preview_path=None))
     assert "twitter" in result.stats.skipped
     assert "twitter" not in result.stats.errors
+
+
+async def test_email_not_set_up_still_writes_page(settings, sent, tmp_path):
+    settings.secrets = Secrets()
+    with respx.mock(assert_all_called=False) as router:
+        mock_sources(router)
+        result = await pipeline.run(settings, RunOptions(preview_path=tmp_path / "p.html"))
+    assert result.jobs and not result.emailed and sent == []
+    assert "Razorpay" in (tmp_path / "p.html").read_text()
+    assert not settings.dedup.history_file.exists()
+
+
+async def test_partial_email_setup_is_an_error(settings):
+    settings.secrets = Secrets(smtp_user="a@example.com", email_from="a@example.com")
+    with respx.mock(assert_all_called=False) as router:
+        mock_sources(router)
+        with pytest.raises(EmailConfigError):
+            await pipeline.run(settings, RunOptions(preview_path=None))

@@ -127,6 +127,13 @@ async def run(settings: Settings, options: RunOptions | None = None) -> RunResul
         result.notes.append("dry run: no email sent, history not saved")
         return result
 
+    if settings.secrets.email_unconfigured:
+        # The published page is the only output, so keep history untouched: the page
+        # then lists every current match, and the first email won't miss any.
+        log.warning("Email not set up: skipping email, history not saved")
+        result.notes.append("email not set up: digest written to the preview page only")
+        return result
+
     if jobs or options.send_empty:
         await send_email(settings.secrets, subject, text, html)  # raises on failure
         result.emailed = True

@@ -13,7 +13,7 @@ on:
         default: false
 
 permissions:
-  contents: write   # commit data/seen_jobs.json back for historical dedup
+  contents: read
 
 concurrency:
   group: job-scout
@@ -22,6 +22,11 @@ concurrency:
 jobs:
   scout:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # commit data/seen_jobs.json back for historical dedup
+      pages: read       # check whether GitHub Pages is switched on
+    outputs:
+      pages: ${{ steps.site.outputs.enabled }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -71,3 +76,36 @@ jobs:
               sleep $((i * 5))
             done
           fi
+
+      - name: Prepare site
+        id: site
+        if: success() && !inputs.dry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p site && cp out/digest.html site/index.html
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --silent; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Site not published. Set Settings > Pages > Source to 'GitHub Actions'."
+          fi
+
+      - name: Upload site
+        if: steps.site.outputs.enabled == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: scout
+    if: needs.scout.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

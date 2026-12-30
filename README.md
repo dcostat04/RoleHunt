@@ -49,16 +49,20 @@ the email. If Gemini is unavailable, jobs are emailed unscored (`fail_open`) rat
 
    | Secret | Required | |
    |---|---|---|
-   | `GEMINI_API_KEY` | yes | From Google AI Studio |
-   | `SMTP_USER` | yes | e.g. your Gmail address |
-   | `SMTP_PASSWORD` | yes | Gmail **App Password**, not your account password |
-   | `EMAIL_TO` | yes | Comma-separated recipients |
+   | `GEMINI_API_KEY` | recommended | From Google AI Studio. Without it, jobs are listed unscored |
+   | `SMTP_USER` | for email | e.g. your Gmail address |
+   | `SMTP_PASSWORD` | for email | Gmail **App Password**, not your account password |
+   | `EMAIL_TO` | for email | Comma-separated recipients |
    | `X_BEARER_TOKEN` | no | Enables the Twitter/X source |
 
    Optional repository *variables* `SMTP_HOST` / `SMTP_PORT` (defaults `smtp.gmail.com` / `587`).
-4. **Allow the workflow to push:** Settings → Actions → General → Workflow permissions →
+   Leave all the email secrets unset to skip email and use only the web page. If just some
+   of them are set, the run fails so the mistake is visible.
+4. **Turn on the web page:** Settings → Pages → Source → *GitHub Actions*. Each run publishes the
+   latest digest to `https://<user>.github.io/<repo>/`. The page is public.
+5. **Allow the workflow to push:** Settings → Actions → General → Workflow permissions →
    *Read and write*. The workflow commits `data/seen_jobs.json` after each run.
-5. Run it once manually: Actions → *Job Scout* → *Run workflow* (tick *dry run* to preview first;
+6. Run it once manually: Actions → *Job Scout* → *Run workflow* (tick *dry run* to preview first;
    the rendered digest is uploaded as a workflow artifact).
 
 Schedules are `30 2 * * *` and `30 12 * * *` UTC (08:00 and 18:00 IST). GitHub may start scheduled

@@ -66,11 +66,15 @@ def render_html(jobs: list[Job], stats: RunStats) -> str:
             "LLM scoring was unavailable this run; showing keyword and location matches only.</p>"
         )
 
+    updated = f"{datetime.now(IST):%d %b %Y, %H:%M} IST"
     return f"""<!doctype html>
-<html><body style="margin:0;padding:0;background:#f4f1ec">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Scout</title></head>
+<body style="margin:0;padding:0;background:#f4f1ec">
 <div style="max-width:640px;margin:0 auto;padding:24px 16px;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#2b2118">
   <h1 style="font-size:22px;margin:0 0 4px">Job Scout</h1>
-  <p style="margin:0 0 20px;color:#6b5d50;font-size:14px">{len(jobs)} new role{'s' if len(jobs) != 1 else ''} worth a look</p>
+  <p style="margin:0 0 20px;color:#6b5d50;font-size:14px">{len(jobs)} new role{'s' if len(jobs) != 1 else ''} worth a look · Updated {updated}</p>
   {unscored_note}
   {cards}
   <p style="margin-top:24px;color:#8c7f73;font-size:12px">{escape(_stats_line(stats))}</p>

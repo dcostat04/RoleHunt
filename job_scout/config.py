@@ -70,6 +70,11 @@ class Secrets(BaseModel):
     email_from: str | None = None
     email_to: list[str] = Field(default_factory=list)
 
+    @property
+    def email_unconfigured(self) -> bool:
+        """True when email was never set up. A partial setup is a mistake, not this."""
+        return not (self.smtp_user or self.smtp_password or self.email_from or self.email_to)
+
     @classmethod
     def from_env(cls) -> "Secrets":
         def env(name: str) -> str | None:
