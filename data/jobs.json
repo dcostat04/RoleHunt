@@ -1643,6 +1643,22 @@
   },
   {
    "source": "wellfound",
+   "title": "Product Manager",
+   "url": "https://wellfound.com/jobs/3736254-product-manager",
+   "company": "Reflow",
+   "location": "Remote, Toronto (hires in United States, Canada)",
+   "posted_at": "2026-12-24T17:30:49Z",
+   "salary": "$120k – $200k",
+   "external_id": "3736254",
+   "track": "product",
+   "regions": [
+    "Remote (based abroad)"
+   ],
+   "exp_min": 5,
+   "first_seen": "2027-01-01T20:14:57Z"
+  },
+  {
+   "source": "wellfound",
    "title": "Senior AI Product Manager (With Software Engineering Experience)",
    "url": "https://wellfound.com/jobs/4118812-senior-ai-product-manager-with-software-engineering-experience",
    "company": "SciSpace",
@@ -1688,22 +1704,6 @@
    "regions": [
     "Bengaluru"
    ],
-   "first_seen": "2026-12-30T18:21:01Z"
-  },
-  {
-   "source": "wellfound",
-   "title": "Business Analyst",
-   "url": "https://wellfound.com/jobs/5163436-business-analyst",
-   "company": "Infobell IT Solutions",
-   "location": "Remote, Texas (hires in United States)",
-   "posted_at": "2026-12-02T16:25:37Z",
-   "salary": "$90k – $115k",
-   "external_id": "5163436",
-   "track": "analyst",
-   "regions": [
-    "Remote (based abroad)"
-   ],
-   "exp_min": 2,
    "first_seen": "2026-12-30T18:21:01Z"
   },
   {
@@ -2326,6 +2326,24 @@
    "exp_min": 8,
    "exp_from_title": true,
    "first_seen": "2026-12-30T18:21:01Z"
+  },
+  {
+   "source": "wellfound",
+   "title": "Chief of Staff",
+   "url": "https://wellfound.com/jobs/5464602-chief-of-staff",
+   "company": "Monyz",
+   "location": "Remote, New York City",
+   "posted_at": "2027-01-01T00:44:00Z",
+   "salary": "$70k – $100k",
+   "external_id": "5464602",
+   "track": "strategist",
+   "regions": [
+    "Remote (based abroad)"
+   ],
+   "skills": [
+    "Fintech"
+   ],
+   "first_seen": "2027-01-01T20:14:57Z"
   }
  ]
 }
