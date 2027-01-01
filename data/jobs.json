@@ -3,6 +3,22 @@
  "jobs": [
   {
    "source": "linkedin",
+   "title": "Senior Business Analyst - WMS",
+   "url": "https://www.linkedin.com/jobs/view/4248969819",
+   "company": "UPS",
+   "location": "Chennai, Tamil Nadu, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4248969819",
+   "track": "analyst",
+   "regions": [
+    "Chennai"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
    "title": "Product Analyst",
    "url": "https://www.linkedin.com/jobs/view/4323074577",
    "company": "UPS",
@@ -33,6 +49,76 @@
   },
   {
    "source": "linkedin",
+   "title": "P&C (GWPC) Specialist Business Analyst",
+   "url": "https://www.linkedin.com/jobs/view/4453206925",
+   "company": "Birlasoft",
+   "location": "Noida, Uttar Pradesh, India",
+   "posted_at": "2027-01-01T00:00:00",
+   "external_id": "4453206925",
+   "track": "analyst",
+   "regions": [
+    "Delhi NCR"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Business Analyst, ROC, ROC",
+   "url": "https://www.linkedin.com/jobs/view/4457386049",
+   "company": "Amazon",
+   "location": "Hyderabad, Telangana, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4457386049",
+   "track": "analyst",
+   "regions": [
+    "Hyderabad"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Product Manager, Amazon Business India",
+   "url": "https://www.linkedin.com/jobs/view/4465047214",
+   "company": "Amazon",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4465047214",
+   "track": "product",
+   "regions": [
+    "Bengaluru"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Product Manager I - Product Owner",
+   "url": "https://www.linkedin.com/jobs/view/4465208449",
+   "company": "UST",
+   "location": "Trivandrum, Kerala, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4465208449",
+   "track": "product",
+   "regions": [
+    "Elsewhere in India"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Product Manager",
+   "url": "https://www.linkedin.com/jobs/view/4467718243",
+   "company": "Revantage, A Blackstone Portfolio Company",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4467718243",
+   "track": "product",
+   "regions": [
+    "Bengaluru"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
    "title": "Manager - Business Consulting PI - TMT - CNS - BC - FINANCE - Mumbai",
    "url": "https://www.linkedin.com/jobs/view/4473648725",
    "company": "EY",
@@ -44,6 +130,67 @@
     "Mumbai"
    ],
    "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Consultant – Digital Strategy",
+   "url": "https://www.linkedin.com/jobs/view/4474081118",
+   "company": "WSP in India",
+   "location": "Mumbai, Maharashtra, India / Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4474081118",
+   "track": "consultant",
+   "regions": [
+    "Bengaluru",
+    "Mumbai"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Business Consultant - R&D",
+   "url": "https://www.linkedin.com/jobs/view/4474900231",
+   "company": "Veeva Systems",
+   "location": "Hyderabad, Telangana, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4474900231",
+   "track": "consultant",
+   "regions": [
+    "Hyderabad"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Sr. Product Manager - Trading",
+   "url": "https://www.linkedin.com/jobs/view/4475852136",
+   "company": "Addepar",
+   "location": "Pune District, Maharashtra, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4475852136",
+   "track": "product",
+   "regions": [
+    "Pune"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "CDTR - Cyber Strategy Architecture - Manager",
+   "url": "https://www.linkedin.com/jobs/view/4481873807",
+   "company": "PwC Acceleration Center India",
+   "location": "Bengaluru East, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4481873807",
+   "track": "strategist",
+   "regions": [
+    "Bengaluru"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
   },
   {
    "source": "linkedin",
@@ -97,6 +244,101 @@
   },
   {
    "source": "linkedin",
+   "title": "Product Manager-Credit Cards",
+   "url": "https://www.linkedin.com/jobs/view/4483632088",
+   "company": "IDFC FIRST Bank",
+   "location": "Mumbai, Maharashtra, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4483632088",
+   "track": "product",
+   "regions": [
+    "Mumbai"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Digital Product Manager",
+   "url": "https://www.linkedin.com/jobs/view/4484983589",
+   "company": "U.S. Bank",
+   "location": "Chennai, Tamil Nadu, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4484983589",
+   "track": "product",
+   "regions": [
+    "Chennai"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Delivery Consultant – (AI/ML Specialist), Telecommunications, AWS Professional Services",
+   "url": "https://www.linkedin.com/jobs/view/4488028390",
+   "company": "Amazon Web Services (AWS)",
+   "location": "Hyderabad, Telangana, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4488028390",
+   "track": "consultant",
+   "regions": [
+    "Hyderabad"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Associate - Strategy -Operations Strategy – Bangalore",
+   "url": "https://www.linkedin.com/jobs/view/4490475661",
+   "company": "PwC Acceleration Center India",
+   "location": "Bengaluru East, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4490475661",
+   "track": "strategist",
+   "regions": [
+    "Bengaluru"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Product Manager, PV Commerce & Int'l Product",
+   "url": "https://www.linkedin.com/jobs/view/4490705911",
+   "company": "Prime Video & Amazon MGM Studios",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4490705911",
+   "track": "product",
+   "regions": [
+    "Bengaluru"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Associate Consultant - Business Consulting PI - TMT - CNS - BC - FINANCE - Bangalore",
+   "url": "https://www.linkedin.com/jobs/view/4490864126",
+   "company": "EY",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4490864126",
+   "track": "consultant",
+   "regions": [
+    "Bengaluru"
+   ],
+   "exp_min": 0,
+   "exp_max": 3,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
    "title": "Product Analyst",
    "url": "https://www.linkedin.com/jobs/view/4490871330",
    "company": "ORBCOMM",
@@ -108,6 +350,22 @@
     "Hyderabad"
    ],
    "first_seen": "2026-12-30T18:21:01Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Principal Product Manager, Enterprise Governance",
+   "url": "https://www.linkedin.com/jobs/view/4490895022",
+   "company": "UiPath",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4490895022",
+   "track": "product",
+   "regions": [
+    "Bengaluru"
+   ],
+   "exp_min": 8,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
   },
   {
    "source": "linkedin",
@@ -141,6 +399,20 @@
   },
   {
    "source": "linkedin",
+   "title": "Strategy & Operations Manager (Credit)",
+   "url": "https://www.linkedin.com/jobs/view/4491171917",
+   "company": "Revolut",
+   "location": "India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4491171917",
+   "track": "strategist",
+   "regions": [
+    "Elsewhere in India"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
    "title": "Product Manager - Savings",
    "url": "https://www.linkedin.com/jobs/view/4491196091",
    "company": "IDFC FIRST Bank",
@@ -152,6 +424,141 @@
     "Mumbai"
    ],
    "first_seen": "2026-12-30T18:21:01Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Market Strategy and Partnerships Manager",
+   "url": "https://www.linkedin.com/jobs/view/4491318179",
+   "company": "Fever",
+   "location": "Mumbai, Maharashtra, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4491318179",
+   "track": "strategist",
+   "regions": [
+    "Mumbai"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Business Transformation Consultant-Supply Chain Planning",
+   "url": "https://www.linkedin.com/jobs/view/4491604322",
+   "company": "IBM",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4491604322",
+   "track": "consultant",
+   "regions": [
+    "Bengaluru"
+   ],
+   "skills": [
+    "Digital transformation",
+    "Supply chain"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Sr. Product Manager, Mobile",
+   "url": "https://www.linkedin.com/jobs/view/4491867871",
+   "company": "Docusign",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4491867871",
+   "track": "product",
+   "regions": [
+    "Bengaluru"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Specialist - Strategy and Operations",
+   "url": "https://www.linkedin.com/jobs/view/4492084034",
+   "company": "McKinsey & Company",
+   "location": "Gurugram, Haryana, India",
+   "posted_at": "2027-01-01T00:00:00",
+   "external_id": "4492084034",
+   "track": "strategist",
+   "regions": [
+    "Delhi NCR"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Business Analyst",
+   "url": "https://www.linkedin.com/jobs/view/4494490888",
+   "company": "Havas Edge",
+   "location": "Chennai, Tamil Nadu, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4494490888",
+   "track": "analyst",
+   "regions": [
+    "Chennai"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Product Manager II - SmartHub, Amazon Smart Commerce",
+   "url": "https://www.linkedin.com/jobs/view/4494698081",
+   "company": "Amazon",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4494698081",
+   "track": "product",
+   "regions": [
+    "Bengaluru"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Connectivity Product Manager, Cloud & Network Platforms - VOIS",
+   "url": "https://www.linkedin.com/jobs/view/4495497780",
+   "company": "VOIS",
+   "location": "Pune Division, Maharashtra, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4495497780",
+   "track": "product",
+   "regions": [
+    "Pune"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Advanced Business Analyst I- ServiceNow IRM",
+   "url": "https://www.linkedin.com/jobs/view/4496130192",
+   "company": "Novo Nordisk",
+   "location": "Bengaluru East, Karnataka, India",
+   "posted_at": "2027-01-01T00:00:00",
+   "external_id": "4496130192",
+   "track": "analyst",
+   "regions": [
+    "Bengaluru"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Business Analyst II, SPTO Tools, Systems and Automation",
+   "url": "https://www.linkedin.com/jobs/view/4496354075",
+   "company": "Amazon",
+   "location": "Hyderabad, Telangana, India / Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4496354075",
+   "track": "analyst",
+   "regions": [
+    "Bengaluru",
+    "Hyderabad"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
   },
   {
    "source": "linkedin",
@@ -229,6 +636,67 @@
   },
   {
    "source": "linkedin",
+   "title": "Business Analyst",
+   "url": "https://www.linkedin.com/jobs/view/4498720028",
+   "company": "Barco",
+   "location": "Noida, Uttar Pradesh, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4498720028",
+   "track": "analyst",
+   "regions": [
+    "Delhi NCR"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Product Manager, FactSet Programmatic Environment",
+   "url": "https://www.linkedin.com/jobs/view/4498732820",
+   "company": "FactSet",
+   "location": "Hyderabad, Telangana, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4498732820",
+   "track": "product",
+   "regions": [
+    "Hyderabad"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Associate Product Manager – AI Foundry Data Mesh & Partner Integrations",
+   "url": "https://www.linkedin.com/jobs/view/4498739487",
+   "company": "FactSet",
+   "location": "Hyderabad, Telangana, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4498739487",
+   "track": "product",
+   "regions": [
+    "Hyderabad"
+   ],
+   "exp_min": 0,
+   "exp_max": 3,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Business Analyst, Senior",
+   "url": "https://www.linkedin.com/jobs/view/4498750190",
+   "company": "Infor",
+   "location": "Hyderabad, Telangana, India",
+   "posted_at": "2027-01-01T00:00:00",
+   "external_id": "4498750190",
+   "track": "analyst",
+   "regions": [
+    "Hyderabad"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
    "title": "Senior Product Manager",
    "url": "https://www.linkedin.com/jobs/view/4499016205",
    "company": "NielsenIQ",
@@ -258,6 +726,52 @@
    "exp_min": 4,
    "exp_from_title": true,
    "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Product Manager",
+   "url": "https://www.linkedin.com/jobs/view/4499220575",
+   "company": "HSBC",
+   "location": "Gandhinagar, Gujarat, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4499220575",
+   "track": "product",
+   "regions": [
+    "Ahmedabad"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Android SW Product Manager",
+   "url": "https://www.linkedin.com/jobs/view/4499363925",
+   "company": "Qualcomm",
+   "location": "Greater Hyderabad Area",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4499363925",
+   "track": "product",
+   "regions": [
+    "Hyderabad"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Staff Consultant",
+   "url": "https://www.linkedin.com/jobs/view/4499374338",
+   "company": "Nagarro",
+   "location": "Gurugram, Haryana, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4499374338",
+   "track": "consultant",
+   "regions": [
+    "Delhi NCR"
+   ],
+   "exp_min": 8,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
   },
   {
    "source": "linkedin",
@@ -293,6 +807,71 @@
     "Digital transformation"
    ],
    "first_seen": "2026-12-30T18:26:00Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Business Systems Analyst",
+   "url": "https://www.linkedin.com/jobs/view/4500465834",
+   "company": "PFI Innovation Centre India",
+   "location": "Gurgaon, Haryana, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4500465834",
+   "track": "analyst",
+   "regions": [
+    "Delhi NCR"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Workday Product Manager",
+   "url": "https://www.linkedin.com/jobs/view/4500696131",
+   "company": "U.S. Bank",
+   "location": "Chennai, Tamil Nadu, India",
+   "posted_at": "2027-01-01T00:00:00",
+   "external_id": "4500696131",
+   "track": "product",
+   "regions": [
+    "Chennai"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Associate Product Owner",
+   "url": "https://www.linkedin.com/jobs/view/4500806061",
+   "company": "TIAA",
+   "location": "Pune Division, Maharashtra, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4500806061",
+   "track": "product",
+   "regions": [
+    "Pune"
+   ],
+   "exp_min": 0,
+   "exp_max": 3,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Product Manager",
+   "url": "https://www.linkedin.com/jobs/view/4500852037",
+   "company": "Microsoft",
+   "location": "Hyderabad, Telangana, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4500852037",
+   "track": "product",
+   "regions": [
+    "Hyderabad"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
   },
   {
    "source": "linkedin",
@@ -368,6 +947,23 @@
   },
   {
    "source": "linkedin",
+   "title": "Associate Product Manager",
+   "url": "https://www.linkedin.com/jobs/view/4505719969",
+   "company": "Predis.ai",
+   "location": "Pune District, Maharashtra, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4505719969",
+   "track": "product",
+   "regions": [
+    "Pune"
+   ],
+   "exp_min": 0,
+   "exp_max": 3,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
    "title": "Senior Product Manager",
    "url": "https://www.linkedin.com/jobs/view/4505724666",
    "company": "GeneralMind",
@@ -381,6 +977,84 @@
    "exp_min": 4,
    "exp_from_title": true,
    "first_seen": "2026-12-31T09:39:15Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Head of Business & Growth Strategist",
+   "url": "https://www.linkedin.com/jobs/view/4505744703",
+   "company": "MAALDE",
+   "location": "Ahmedabad, Gujarat, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4505744703",
+   "track": "strategist",
+   "regions": [
+    "Ahmedabad"
+   ],
+   "exp_min": 8,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Founder’s Office",
+   "url": "https://www.linkedin.com/jobs/view/4505781719",
+   "company": "Innernet",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2027-01-01T00:00:00",
+   "external_id": "4505781719",
+   "track": "strategist",
+   "regions": [
+    "Bengaluru"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Group Finance & Strategy Lead",
+   "url": "https://www.linkedin.com/jobs/view/4505790468",
+   "company": "Lexlegis.ai",
+   "location": "Mumbai, Maharashtra, India",
+   "posted_at": "2027-01-01T00:00:00",
+   "external_id": "4505790468",
+   "track": "strategist",
+   "regions": [
+    "Mumbai"
+   ],
+   "exp_min": 6,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Technical Product Manager",
+   "url": "https://www.linkedin.com/jobs/view/4505791351",
+   "company": "Urbanfix",
+   "location": "Ahmedabad, Gujarat, India",
+   "posted_at": "2027-01-01T00:00:00",
+   "external_id": "4505791351",
+   "track": "product",
+   "regions": [
+    "Ahmedabad"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Lead-Business Initiatives (Strategy team)",
+   "url": "https://www.linkedin.com/jobs/view/4505794152",
+   "company": "Angel One",
+   "location": "Mumbai, Maharashtra, India",
+   "posted_at": "2027-01-01T00:00:00",
+   "external_id": "4505794152",
+   "track": "strategist",
+   "regions": [
+    "Mumbai"
+   ],
+   "exp_min": 6,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
   },
   {
    "source": "linkedin",
@@ -607,6 +1281,83 @@
   },
   {
    "source": "linkedin",
+   "title": "Principal/Lead Consultant – Banking Domain Consulting",
+   "url": "https://www.linkedin.com/jobs/view/4506707808",
+   "company": "Infosys",
+   "location": "Bengaluru East, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4506707808",
+   "track": "consultant",
+   "regions": [
+    "Bengaluru"
+   ],
+   "exp_min": 8,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Manager - Strategy Cell",
+   "url": "https://www.linkedin.com/jobs/view/4506713656",
+   "company": "Lupin",
+   "location": "Mumbai, Maharashtra, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4506713656",
+   "track": "strategist",
+   "regions": [
+    "Mumbai"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Product Analyst",
+   "url": "https://www.linkedin.com/jobs/view/4506714704",
+   "company": "NielsenIQ",
+   "location": "Chennai, Tamil Nadu, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4506714704",
+   "track": "analyst",
+   "regions": [
+    "Chennai"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Senior Consultant/Consultant – Banking Domain Consulting",
+   "url": "https://www.linkedin.com/jobs/view/4506724040",
+   "company": "Infosys",
+   "location": "Bengaluru East, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4506724040",
+   "track": "consultant",
+   "regions": [
+    "Bengaluru"
+   ],
+   "exp_min": 4,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "E-commerce Consultant - Business Analyst",
+   "url": "https://www.linkedin.com/jobs/view/4506725345",
+   "company": "SIONIQ",
+   "location": "Hyderabad, Telangana, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4506725345",
+   "track": "analyst",
+   "regions": [
+    "Hyderabad"
+   ],
+   "skills": [
+    "E-commerce"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
    "title": "Product Manager – Tickertape",
    "url": "https://www.linkedin.com/jobs/view/4507069732",
    "company": "smallcase",
@@ -734,19 +1485,108 @@
    "first_seen": "2026-12-30T18:26:00Z"
   },
   {
-   "source": "hackernews",
-   "title": "Technical CSMs, SRE, PM (Observability), AI Research Engineer, Technical Support Engineers, Motion Graphics Designer",
-   "url": "https://news.ycombinator.com/item?id=50720459",
-   "company": "PostHog",
-   "location": "REMOTE (all remote)",
-   "posted_at": "2026-12-01T20:17:05Z",
-   "external_id": "50720459",
+   "source": "linkedin",
+   "title": "Manager_Business Product Management",
+   "url": "https://www.linkedin.com/jobs/view/4507590212",
+   "company": "Evolute Group",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4507590212",
    "track": "product",
    "regions": [
-    "Remote"
+    "Bengaluru"
    ],
-   "has_detail": true,
-   "first_seen": "2026-12-30T18:21:01Z"
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Associate Product Manager",
+   "url": "https://www.linkedin.com/jobs/view/4507594833",
+   "company": "Primetrace",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4507594833",
+   "track": "product",
+   "regions": [
+    "Bengaluru"
+   ],
+   "exp_min": 0,
+   "exp_max": 3,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Business Analyst",
+   "url": "https://www.linkedin.com/jobs/view/4507801070",
+   "company": "Societe Generale Global Solution Centre",
+   "location": "Bengaluru, Karnataka, India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4507801070",
+   "track": "analyst",
+   "regions": [
+    "Bengaluru"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Business Analyst",
+   "url": "https://www.linkedin.com/jobs/view/4507839165",
+   "company": "Smoothstack",
+   "location": "India",
+   "posted_at": "2026-12-31T00:00:00",
+   "external_id": "4507839165",
+   "track": "analyst",
+   "regions": [
+    "Elsewhere in India"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Founders Office Associate (Business And Growth) in Mumbai",
+   "url": "https://www.linkedin.com/jobs/view/4507848562",
+   "company": "Simit Bhagat Studios",
+   "location": "Mumbai Metropolitan Region",
+   "posted_at": "2027-01-01T00:00:00",
+   "external_id": "4507848562",
+   "track": "strategist",
+   "regions": [
+    "Mumbai"
+   ],
+   "exp_min": 0,
+   "exp_max": 3,
+   "exp_from_title": true,
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "IT Product Owner / Business Analyst (Life science / EU - US Hours)",
+   "url": "https://www.linkedin.com/jobs/view/4507859961",
+   "company": "Syneos Health",
+   "location": "Serilingampalli, Telangana, India",
+   "posted_at": "2027-01-01T00:00:00",
+   "external_id": "4507859961",
+   "track": "product",
+   "regions": [
+    "Elsewhere in India"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
+  },
+  {
+   "source": "linkedin",
+   "title": "Product analyst",
+   "url": "https://www.linkedin.com/jobs/view/4507873314",
+   "company": "Saarthi",
+   "location": "Delhi, Delhi, India",
+   "posted_at": "2027-01-01T00:00:00",
+   "external_id": "4507873314",
+   "track": "analyst",
+   "regions": [
+    "Delhi NCR"
+   ],
+   "first_seen": "2027-01-01T09:59:43Z"
   },
   {
    "source": "hackernews",
